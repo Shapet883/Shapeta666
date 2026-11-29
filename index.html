@@ -4585,48 +4585,42 @@ rulesGrid.classList.toggle("rules-open");
   registerBtn.type = "button";
   loginBtn.type = "button";
   logoutBtn.type = "button";
+registerBtn.addEventListener("click", async (event) => {
+  event.preventDefault();
 
-  function showMessage(text, color = "white") {
-    message.textContent = text;
-    message.style.color = color;
+  const name = nameInput.value.trim();
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+
+  if (!name || !email || !password) {
+    showMessage("Plotëso të gjitha fushat!", "#ff5555");
+    return;
   }
 
-  registerBtn.addEventListener("click", async (event) => {
-    event.preventDefault();
+  if (password.length < 6) {
+    showMessage("Fjalëkalimi duhet të ketë së paku 6 karaktere!", "#ff5555");
+    return;
+  }
 
-    const name = nameInput.value.trim();
-    const email = emailInput.value.trim();
-    const password = passwordInput.value;
+  try {
+    showMessage("Duke krijuar llogarinë...");
 
-    if (!name || !email || !password) {
-      showMessage("Plotëso të gjitha fushat!", "#ff5555");
-      return;
-    }
+    const result = await createUserWithEmailAndPassword(
+      auth, email, password
+    );
 
-    if (password.length < 6) {
-      showMessage("Fjalëkalimi duhet të ketë së paku 6 karaktere!", "#ff5555");
-      return;
-    }
+    await setDoc(doc(db, "players", result.user.uid), {
+      name: name
+    });
 
-    try {
-      showMessage("Duke krijuar llogarinë...");
+    passwordInput.value = "";
+    showMessage("Regjistrimi u krye me sukses! ♟️", "#55dd77");
 
-      const result = await createUserWithEmailAndPassword(
-        auth, email, password
-      );
-
-      await setDoc(doc(db, "players", result.user.uid), {
-        name: name
-      });
-
-      passwordInput.value = "";
-      showMessage("Regjistrimi u krye me sukses! ♟️", "#55dd77");
-
-    } catch (error) {
-      console.error(error);
-      showMessage("Gabim: " + error.message, "#ff5555");
-    }
-  });
+  } catch (error) {
+    console.error(error);
+    showMessage("Gabim: " + error.message, "#ff5555");
+  }
+});
 
   loginBtn.addEventListener("click", async (event) => {
     event.preventDefault();
