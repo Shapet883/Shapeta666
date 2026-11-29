@@ -4585,7 +4585,11 @@ rulesGrid.classList.toggle("rules-open");
   registerBtn.type = "button";
   loginBtn.type = "button";
   logoutBtn.type = "button";
-registerBtn.addEventListener("click", async (event) => {
+function showMessage(text, color = "white") {
+  message.textContent = text;
+  message.style.color = color;
+}
+ registerBtn.addEventListener("click", async (event) => {
   event.preventDefault();
 
   const name = nameInput.value.trim();
