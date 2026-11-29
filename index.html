@@ -4482,15 +4482,52 @@ const rulesGrid =
     document.querySelector("#chessRules .rules-grid");
 
 rulesGrid.classList.toggle("rules-open");
-
 });
-
 </script>
-
-
-
 </section>
-<!-- FOOTER -->
+<!-- REGJISTRIMI I LOJTAREVE -->
+<section id="playerAccount" style="
+    max-width:350px;
+    margin:25px auto;
+    padding:15px;
+    background:#171717;
+    border:2px solid #d4af37;
+    border-radius:12px;
+    color:white;
+    text-align:center;
+">
+    <h3 style="color:#d4af37;">♟️ LLOGARIA E LOJTARIT</h3>
+
+    <input id="playerName" type="text"
+        placeholder="Emri i lojtarit"
+        style="width:90%;padding:10px;margin:6px;">
+
+    <input id="playerEmail" type="email"
+        placeholder="Email"
+        style="width:90%;padding:10px;margin:6px;">
+
+    <input id="playerPassword" type="password"
+        placeholder="Fjalëkalimi"
+        style="width:90%;padding:10px;margin:6px;">
+
+    <button id="registerPlayer"
+        style="padding:10px;margin:6px;background:#d4af37;">
+        REGJISTROHU
+    </button>
+
+    <button id="loginPlayer"
+        style="padding:10px;margin:6px;">
+        HYR
+    </button>
+
+    <button id="logoutPlayer"
+        style="padding:10px;margin:6px;display:none;">
+        DIL NGA LLOGARIA
+    </button>
+
+    <p id="playerMessage"></p>
+</section>
+ <!-- FOOTER -->
 
 <footer id="siteFooter">
     ♟️ REPUBLIKA E KOSOVES 🇽🇰
@@ -4503,8 +4540,20 @@ rulesGrid.classList.toggle("rules-open");
 </footer>
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-  import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+  import {
+    getFirestore,
+    doc,
+    setDoc
+  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyA9NwqQFtdXoVuOASYNWw25FfB850lZrhw",
@@ -4523,6 +4572,107 @@ rulesGrid.classList.toggle("rules-open");
   window.firebaseApp = app;
   window.firebaseAuth = auth;
   window.firebaseDB = db;
+
+  const nameInput = document.getElementById("playerName");
+  const emailInput = document.getElementById("playerEmail");
+  const passwordInput = document.getElementById("playerPassword");
+
+  const registerBtn = document.getElementById("registerPlayer");
+  const loginBtn = document.getElementById("loginPlayer");
+  const logoutBtn = document.getElementById("logoutPlayer");
+  const message = document.getElementById("playerMessage");
+
+  registerBtn.type = "button";
+  loginBtn.type = "button";
+  logoutBtn.type = "button";
+
+  function showMessage(text, color = "white") {
+    message.textContent = text;
+    message.style.color = color;
+  }
+
+  registerBtn.addEventListener("click", async (event) => {
+    event.preventDefault();
+
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    if (!name || !email || !password) {
+      showMessage("Plotëso të gjitha fushat!", "#ff5555");
+      return;
+    }
+
+    if (password.length < 6) {
+      showMessage("Fjalëkalimi duhet të ketë së paku 6 karaktere!", "#ff5555");
+      return;
+    }
+
+    try {
+      showMessage("Duke krijuar llogarinë...");
+
+      const result = await createUserWithEmailAndPassword(
+        auth, email, password
+      );
+
+      await setDoc(doc(db, "players", result.user.uid), {
+        name: name
+      });
+
+      passwordInput.value = "";
+      showMessage("Regjistrimi u krye me sukses! ♟️", "#55dd77");
+
+    } catch (error) {
+      console.error(error);
+      showMessage("Gabim: " + error.message, "#ff5555");
+    }
+  });
+
+  loginBtn.addEventListener("click", async (event) => {
+    event.preventDefault();
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    if (!email || !password) {
+      showMessage("Shkruaj email-in dhe fjalëkalimin!", "#ff5555");
+      return;
+    }
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      passwordInput.value = "";
+      showMessage("Hyrja u krye me sukses! ♟️", "#55dd77");
+
+    } catch (error) {
+      console.error(error);
+      showMessage("Gabim: " + error.message, "#ff5555");
+    }
+  });
+
+  logoutBtn.addEventListener("click", async (event) => {
+    event.preventDefault();
+
+    try {
+      await signOut(auth);
+      showMessage("Dole nga llogaria.");
+    } catch (error) {
+      showMessage("Gabim gjatë daljes: " + error.message, "#ff5555");
+    }
+  });
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      registerBtn.style.display = "none";
+      loginBtn.style.display = "none";
+      logoutBtn.style.display = "inline-block";
+      showMessage("Je i kyçur në llogari! ♟️", "#55dd77");
+    } else {
+      registerBtn.style.display = "inline-block";
+      loginBtn.style.display = "inline-block";
+      logoutBtn.style.display = "none";
+    }
+  });
 
   console.log("CUBRELI CHESS KOSOVA - Firebase Connected!");
 </script>
