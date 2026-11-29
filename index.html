@@ -4484,11 +4484,25 @@ const rulesGrid =
 rulesGrid.classList.toggle("rules-open");
 });
 </script>
-</section>
-<!-- REGJISTRIMI I LOJTAREVE -->
+<!-- BUTONI I LLOGARISE -->
+<div style="text-align:center;margin:15px;">
+    <button id="openPlayerAccount"
+        style="padding:12px 22px;
+        background:#d4af37;
+        color:#111;
+        border:0;
+        border-radius:8px;
+        font-weight:bold;
+        cursor:pointer;">
+        👤 REGJISTROHU
+    </button>
+</div>
+
+<!-- KUTIA E LLOGARISE -->
 <section id="playerAccount" style="
+    display:none;
     max-width:350px;
-    margin:25px auto;
+    margin:15px auto;
     padding:15px;
     background:#171717;
     border:2px solid #d4af37;
@@ -4496,7 +4510,9 @@ rulesGrid.classList.toggle("rules-open");
     color:white;
     text-align:center;
 ">
-    <h3 style="color:#d4af37;">♟️ LLOGARIA E LOJTARIT</h3>
+    <h3 style="color:#d4af37;">
+        ♟️ LLOGARIA E LOJTARIT
+    </h3>
 
     <input id="playerName" type="text"
         placeholder="Emri i lojtarit"
@@ -4526,6 +4542,11 @@ rulesGrid.classList.toggle("rules-open");
     </button>
 
     <p id="playerMessage"></p>
+
+    <button id="closePlayerAccount"
+        style="padding:8px 18px;margin:6px;">
+        ✖ MBYLL
+    </button>
 </section>
  <!-- FOOTER -->
 
@@ -4578,7 +4599,20 @@ rulesGrid.classList.toggle("rules-open");
   const passwordInput = document.getElementById("playerPassword");
 
   const registerBtn = document.getElementById("registerPlayer");
-  const loginBtn = document.getElementById("loginPlayer");
+  const accountBox = document.getElementById("playerAccount");
+const openAccountBtn = document.getElementById("openPlayerAccount");
+const closeAccountBtn = document.getElementById("closePlayerAccount");
+
+openAccountBtn.addEventListener("click", () => {
+    accountBox.style.display = "block";
+    openAccountBtn.style.display = "none";
+});
+
+closeAccountBtn.addEventListener("click", () => {
+    accountBox.style.display = "none";
+    openAccountBtn.style.display = "inline-block";
+});
+ const loginBtn = document.getElementById("loginPlayer");
   const logoutBtn = document.getElementById("logoutPlayer");
   const message = document.getElementById("playerMessage");
 
