@@ -1511,6 +1511,79 @@ border-radius: 8px !important;
     }
 }
  
+/* SHIRITAT E LOJTAREVE - VETEM KOMPJUTERI */
+@media (min-width: 769px) {
+
+    #playerProfilePanel {
+        display: none !important;
+    }
+
+    #blackPlayerProfile,
+    #whitePlayerProfile {
+        position: absolute !important;
+        right: calc(100% + 12px) !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+
+        width: 250px !important;
+        height: 44px !important;
+        box-sizing: border-box !important;
+        padding: 5px 10px !important;
+
+        border: 2px solid #D4AF37 !important;
+        border-radius: 8px !important;
+        white-space: nowrap !important;
+    }
+
+    #blackPlayerProfile {
+        background: #171717 !important;
+        color: white !important;
+    }
+
+    #whitePlayerProfile {
+        background: #F2F0E9 !important;
+        color: #171717 !important;
+    }
+
+    .player-profile .player-icon {
+        font-size: 23px !important;
+    }
+
+    #blackPlayerName,
+    #whitePlayerName {
+        font-size: 15px !important;
+        color: inherit !important;
+    }
+
+    .player-score-circle {
+        width: 18px !important;
+        height: 18px !important;
+        min-width: 18px !important;
+        box-sizing: border-box !important;
+        border: 2px solid #D4AF37 !important;
+        border-radius: 50% !important;
+        background: transparent !important;
+        margin-left: auto !important;
+    }
+
+    #blackPlayerPoints,
+    #whitePlayerPoints {
+        font-size: 18px !important;
+        color: inherit !important;
+    }
+}
+
+/* TELEFON - MOS SHFAQ SHIRITAT E RINJ */
+@media (max-width: 768px) {
+    #blackPlayerProfile,
+    #whitePlayerProfile {
+        display: none !important;
+    }
+}
 </style>
 </head>
 <body>
@@ -1523,7 +1596,13 @@ border-radius: 8px !important;
 
 <div id="clockBoardArea">
 <div id="blackClockArea">
-<div id="blackFirstMove">25</div>
+<div id="blackPlayerProfile" class="player-profile player-profile-black">
+    <span class="player-icon">♚</span>
+    <strong id="blackPlayerName">LOJTARI</strong>
+    <span class="player-score-circle"></span>
+    <strong id="blackPlayerPoints">0</strong>
+</div>
+ <div id="blackFirstMove">25</div>
 <div id="blackClock">05:00</div>
 </div>
 <div id="gameResult"></div>
@@ -1637,7 +1716,13 @@ border-radius:12px;
 </div> 
 
 <div id="whiteClockArea">
-<div id="whiteClock">05:00</div> 
+<div id="whitePlayerProfile" class="player-profile player-profile-white">
+    <span class="player-icon">♔</span>
+    <strong id="whitePlayerName">LOJTARI</strong>
+    <span class="player-score-circle"></span>
+    <strong id="whitePlayerPoints">0</strong>
+</div>
+<div id="whiteClock">05:00</div>
 <div id="whiteFirstMove">25</div>
 </div>
 </div>
