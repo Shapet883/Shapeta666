@@ -1464,6 +1464,24 @@ border-radius: 8px !important;
         margin: 0 auto;
     }
 }
+@media (min-width: 769px) {
+
+    #playerAccountArea {
+        width: 180px;
+        flex: 0 0 180px;
+        align-self: center;
+        text-align: center;
+        margin-right: 10px;
+    }
+
+    #playerAccountArea #playerAccount {
+        width: 300px;
+        max-width: 300px;
+        margin: 10px 0;
+        box-sizing: border-box;
+    }
+
+}
 
 </style>
 </head>
@@ -1492,7 +1510,75 @@ border-radius: 8px !important;
         <strong id="playerPoints">0</strong>
     </div>
 </div>
-<div id="board"></div>
+<!-- BUTONI I LLOGARISE -->
+<div id="playerAccountArea">
+
+    <div style="text-align:center;margin:15px;">
+        <button id="openPlayerAccount"
+            style="padding:12px 22px;
+            background:#d4af37;
+            color:#111;
+            border:0;
+            border-radius:8px;
+            font-weight:bold;
+            cursor:pointer;">
+            👤 REGJISTROHU
+        </button>
+    </div>
+
+    <!-- KUTIA E LLOGARISE -->
+    <section id="playerAccount" style="
+        display:none;
+        max-width:350px;
+        margin:15px auto;
+        padding:15px;
+        background:#171717;
+        border:2px solid #d4af37;
+        border-radius:12px;
+        color:white;
+        text-align:center;
+    ">
+        <h3 style="color:#d4af37;">
+            ♟️ LLOGARIA E LOJTARIT
+        </h3>
+
+        <input id="playerName" type="text"
+            placeholder="Emri i lojtarit"
+            style="width:90%;padding:10px;margin:6px;">
+
+        <input id="playerEmail" type="email"
+            placeholder="Email"
+            style="width:90%;padding:10px;margin:6px;">
+
+        <input id="playerPassword" type="password"
+            placeholder="Fjalëkalimi"
+            style="width:90%;padding:10px;margin:6px;">
+
+        <button id="registerPlayer"
+            style="padding:10px;margin:6px;background:#d4af37;">
+            REGJISTROHU
+        </button>
+
+        <button id="loginPlayer"
+            style="padding:10px;margin:6px;">
+            HYR
+        </button>
+
+        <button id="logoutPlayer"
+            style="padding:10px;margin:6px;display:none;">
+            DIL NGA LLOGARIA
+        </button>
+
+        <p id="playerMessage"></p>
+
+        <button id="closePlayerAccount"
+            style="padding:8px 18px;margin:6px;">
+            ✖ MBYLL
+        </button>
+    </section>
+
+</div>
+ <div id="board"></div>
 
 <div id="sidePanel">
 
@@ -4484,70 +4570,6 @@ const rulesGrid =
 rulesGrid.classList.toggle("rules-open");
 });
 </script>
-<!-- BUTONI I LLOGARISE -->
-<div style="text-align:center;margin:15px;">
-    <button id="openPlayerAccount"
-        style="padding:12px 22px;
-        background:#d4af37;
-        color:#111;
-        border:0;
-        border-radius:8px;
-        font-weight:bold;
-        cursor:pointer;">
-        👤 REGJISTROHU
-    </button>
-</div>
-
-<!-- KUTIA E LLOGARISE -->
-<section id="playerAccount" style="
-    display:none;
-    max-width:350px;
-    margin:15px auto;
-    padding:15px;
-    background:#171717;
-    border:2px solid #d4af37;
-    border-radius:12px;
-    color:white;
-    text-align:center;
-">
-    <h3 style="color:#d4af37;">
-        ♟️ LLOGARIA E LOJTARIT
-    </h3>
-
-    <input id="playerName" type="text"
-        placeholder="Emri i lojtarit"
-        style="width:90%;padding:10px;margin:6px;">
-
-    <input id="playerEmail" type="email"
-        placeholder="Email"
-        style="width:90%;padding:10px;margin:6px;">
-
-    <input id="playerPassword" type="password"
-        placeholder="Fjalëkalimi"
-        style="width:90%;padding:10px;margin:6px;">
-
-    <button id="registerPlayer"
-        style="padding:10px;margin:6px;background:#d4af37;">
-        REGJISTROHU
-    </button>
-
-    <button id="loginPlayer"
-        style="padding:10px;margin:6px;">
-        HYR
-    </button>
-
-    <button id="logoutPlayer"
-        style="padding:10px;margin:6px;display:none;">
-        DIL NGA LLOGARIA
-    </button>
-
-    <p id="playerMessage"></p>
-
-    <button id="closePlayerAccount"
-        style="padding:8px 18px;margin:6px;">
-        ✖ MBYLL
-    </button>
-</section>
  <!-- FOOTER -->
 
 <footer id="siteFooter">
