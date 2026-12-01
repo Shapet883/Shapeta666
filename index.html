@@ -1474,12 +1474,19 @@ border-radius: 8px !important;
         margin-right: 10px;
     }
 
-    #playerAccountArea #playerAccount {
-        width: 300px;
-        max-width: 300px;
-        margin: 10px 0;
-        box-sizing: border-box;
-    }
+   #playerAccountArea #playerAccount {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+
+    width: 300px !important;
+    max-width: calc(100vw - 30px) !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+
+    z-index: 10000 !important;
+} 
 }
 /* BUTONI REGJISTROHU – VETËM KOMPJUTERI */
 @media (min-width: 769px) {
