@@ -334,12 +334,17 @@ user-select: none !important;
 }
 @media (max-width: 600px) {
     #gameArea {
-        flex-direction: column;
-        align-items: center;
-        gap: 10px;
-        margin: 10px auto;
-        width: 100%;
-    }
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 10px 0 !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    box-sizing: border-box;
+    padding: 0 !important;
+}
 #board {
     display: grid;
     width: min(500px, 92vw);
