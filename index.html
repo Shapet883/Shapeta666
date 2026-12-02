@@ -2281,51 +2281,106 @@ border: 3px solid #d4af37;
     document.body.appendChild(rulesOverlay);
     document.body.appendChild(rulesButton);
 
-// PANELI I BUTONAVE - TELEFON
-const mobileControlsPanel = document.createElement("div");
-mobileControlsPanel.id = "mobileControlsPanel";
+    function positionRulesButton() {
+    const rect = board.getBoundingClientRect();
 
-function arrangeMobileControls() {
-    const newGame = document.getElementById("newGameButton");
-    const resign = document.getElementById("resignButton");
-    const moveHistory = document.getElementById("moveHistory");
-    const sidePanel = document.getElementById("sidePanel");
-    const clockBoardArea = document.getElementById("clockBoardArea");
+    if (window.innerWidth <= 768) {
+    rulesButton.style.width = "40px";
+    rulesButton.style.height = "40px";
+    rulesButton.style.left = (rect.left + rect.width * 0.60) + "px";
+    rulesButton.style.top = (rect.top - 65) + "px";
 
-    if (window.innerWidth <= 600) {
-        mobileControlsPanel.appendChild(newGame);
-        mobileControlsPanel.appendChild(rulesButton);
-        mobileControlsPanel.appendChild(resign);
-        clockBoardArea.appendChild(mobileControlsPanel);
-    } else {
-        sidePanel.insertBefore(resign, moveHistory);
-        sidePanel.insertBefore(newGame, moveHistory);
-        document.body.appendChild(rulesButton);
-        mobileControlsPanel.remove();
+    const img = rulesButton.querySelector("img");
+    if (img) {
+        img.style.width = "40px";
+        img.style.height = "40px";
     }
+} else {
+   rulesButton.style.left = (rect.right + 140) + "px"; 
+    rulesButton.style.top = (rect.top - 65) + "px";
+}
 }
 
-arrangeMobileControls();
-positionRulesButton();
+    positionRulesButton();
 
-window.addEventListener("resize", arrangeMobileControls);
-window.addEventListener("resize", positionRulesButton);
-window.addEventListener("scroll", positionRulesButton);
+    window.addEventListener("resize", positionRulesButton);
+    window.addEventListener("scroll", positionRulesButton);
 
-rulesButton.addEventListener("click", function() {
-    rulesOverlay.style.display = "flex";
-});
-
-document.getElementById("closeChessRules")
-    .addEventListener("click", function() {
-        rulesOverlay.style.display = "none";
+    rulesButton.addEventListener("click", function() {
+        rulesOverlay.style.display = "flex";
     });
 
-rulesOverlay.addEventListener("click", function(event) {
-    if (event.target === rulesOverlay) {
-        rulesOverlay.style.display = "none";
-    }
-});
+    document.getElementById("closeChessRules")
+        .addEventListener("click", function() {
+            rulesOverlay.style.display = "none";
+        });
+
+    rulesOverlay.addEventListener("click", function(event) {
+        if (event.target === rulesOverlay) {
+            rulesOverlay.style.display = "none";
+        }
+    });
+
+ 
+/* ZGJEDHJA E PROMOVIMIT */
+
+function showPromotionChoice(isWhite, targetSquare) {
+
+    return new Promise(function(resolve) {
+
+        const overlay = document.createElement("div");
+        overlay.className = "promotion-overlay";
+
+        const box = document.createElement("div");
+        box.style.cssText = "display:flex;gap:6px;padding:8px;min-width:0;width:max-content;box-sizing:border-box;";
+     box.className = "promotion-box";
+        box.style.position = "fixed";
+const pieces = isWhite
+            ? ["♕", "♖", "♗", "♘"]
+            : ["♛", "♜", "♝", "♞"];
+
+        pieces.forEach(function(piece) {
+
+         const button = document.createElement("button");
+         button.className = "promotion-piece";
+         button.style.cssText = "width:55px;height:55px;font-size:42px;flex:0 0 55px;";
+         button.textContent = piece;
+
+            button.addEventListener("click", function() {
+                overlay.remove();
+                resolve(piece);
+            });
+
+            box.appendChild(button);
+        });
+
+        overlay.appendChild(box);
+        document.body.appendChild(overlay);
+
+        const rect = targetSquare.getBoundingClientRect();
+        const board = document.getElementById("board");
+        const boardRect = board.getBoundingClientRect();
+        const boxRect = box.getBoundingClientRect();
+
+        let left = rect.left - 40;
+        let top = isWhite
+            ? rect.bottom + 6
+            : rect.top - boxRect.height - 6;
+
+        left = Math.max(
+            boardRect.left + 4,
+            Math.min(left, boardRect.right - boxRect.width - 4)
+        );
+
+        top = Math.max(
+            boardRect.top + 4,
+            Math.min(top, boardRect.bottom - boxRect.height - 4)
+        );
+
+        box.style.left = left + "px";
+        box.style.top = top + "px";
+    });
+}
 
 /* KLIKO KATRORIN */
 async function handleSquareClick(square, index) {
