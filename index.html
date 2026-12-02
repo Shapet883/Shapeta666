@@ -941,7 +941,7 @@ padding-left: 0px;
 @media (max-width: 600px) {
 #clockBoardArea {
     display: grid;
-    grid-template-columns: 70px 1fr 5px;
+    grid-template-columns: 1fr 1fr 1fr;
     grid-template-areas:
     "blackFirst blackClock newGame"
     "board board board"
@@ -1014,6 +1014,8 @@ padding-left: 0px;
 #board {
     grid-area: board;
     position: relative;
+    justify-self: center !important;
+    box-sizing: border-box !important;
 }
 
 #whiteFirstMove {
