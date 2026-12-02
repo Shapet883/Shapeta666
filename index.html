@@ -1028,11 +1028,7 @@ top: 15px;
     grid-area: whiteFirst;
 }
 
-   #whiteClock {
-    grid-area: whiteClock;
-    transform: translateX(-30px) scaleX(0.83) !important;
-    transform-origin: center;
-} 
+   
 #whiteFirstMove {
     transform: translate(-25px, 0);
     position: relative;
@@ -1043,7 +1039,9 @@ top: 15px;
     align-self: center !important;
 }
 #whiteClock {
-    transform: translateX(-30px);
+    grid-area: whiteClock;
+    transform: translateX(-30px) scaleX(0.83) !important;
+    transform-origin: center;
 }
    #moveHistory {
     grid-area: moveHistory;
