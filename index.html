@@ -1584,6 +1584,105 @@ border-radius: 8px !important;
         transform: translateX(-98px) !important;
     }
 }
+/* =====================================
+   ORËT DHE SEKONDAT – VETËM TELEFON
+   ===================================== */
+@media (max-width: 600px) {
+
+    /* NUMËRUESIT 25 SEKONDA */
+    #blackFirstMove,
+    #whiteFirstMove {
+        display: block !important;
+        position: relative !important;
+        left: 0 !important;
+        right: auto !important;
+        top: auto !important;
+        transform: none !important;
+        width: 28px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        justify-self: center !important;
+        align-self: center !important;
+        text-align: center !important;
+        z-index: 2 !important;
+        white-space: nowrap !important;
+    }
+
+    #blackFirstMove {
+        grid-area: blackFirst !important;
+    }
+
+    #whiteFirstMove {
+        grid-area: whiteFirst !important;
+    }
+
+    /* ORËT 05:00 */
+    #blackClock,
+    #whiteClock {
+        display: block !important;
+        position: relative !important;
+        left: 0 !important;
+        right: auto !important;
+        top: auto !important;
+        transform: none !important;
+        width: 150px !important;
+        min-width: 150px !important;
+        max-width: 150px !important;
+        height: 44px !important;
+        box-sizing: border-box !important;
+        margin: 8px auto !important;
+        padding: 6px 12px !important;
+        border: 2px solid #D4AF37 !important;
+        border-radius: 8px !important;
+        background: #333 !important;
+        color: #fff !important;
+        font-size: 22px !important;
+        font-weight: bold !important;
+        text-align: center !important;
+        white-space: nowrap !important;
+    }
+
+    /* ORA AKTIVE */
+    #whiteClock.clock-active,
+    #blackClock.clock-active {
+        background: #000 !important;
+        border: 1px solid #00cc44 !important;
+        box-shadow: 0 0 3px rgba(0, 204, 68, 0.35) !important;
+    }
+
+    /* ALARMI I 25 SEKONDAVE */
+    #blackFirstMove.first-move-danger,
+    #whiteFirstMove.first-move-danger {
+        color: #fff !important;
+        background: #222 !important;
+        border: 2px solid #ff2222 !important;
+        font-weight: bold !important;
+    }
+
+    /* 10 SEKONDAT E FUNDIT TË ORËS */
+    #whiteClock.clock-active.clock-danger,
+    #blackClock.clock-active.clock-danger {
+        color: #ff2222 !important;
+        border: 2px solid #D4AF37 !important;
+    }
+
+    /* KUR TABELA RROTULLOHET */
+    #clockBoardArea.clock-flipped #blackFirstMove {
+        grid-area: whiteFirst !important;
+    }
+
+    #clockBoardArea.clock-flipped #blackClock {
+        grid-area: whiteClock !important;
+    }
+
+    #clockBoardArea.clock-flipped #whiteFirstMove {
+        grid-area: blackFirst !important;
+    }
+
+    #clockBoardArea.clock-flipped #whiteClock {
+        grid-area: blackClock !important;
+    }
+}
 </style>
 </head>
 <body>
