@@ -1687,7 +1687,12 @@ justify-content: center !important;
         grid-area: blackClock !important;
     }
 }
-
+/* PERSHTATJA KUR EKRANI NGUSHTOHET - VETEM KOMPJUTERI */
+@media (min-width: 769px) and (max-width: 1200px) {
+    #gameArea {
+        zoom: clamp(0.65, calc(100vw / 1200), 1);
+    }
+}
 </style>
 </head>
 <body>
