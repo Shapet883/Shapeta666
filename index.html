@@ -1974,13 +1974,18 @@ function updateFirstMoveClock() {
 
     } else {
 
-    whiteCount.style.display =
-        !whiteFirstMoveDone && whiteTurn ? "block" : "none";
+   whiteCount.style.setProperty(
+    "display",
+    !whiteFirstMoveDone && whiteTurn ? "block" : "none",
+    "important"
+);
 
-    blackCount.style.display =
-        !blackFirstMoveDone && !whiteTurn ? "block" : "none";
+blackCount.style.setProperty(
+    "display",
+    !blackFirstMoveDone && !whiteTurn ? "block" : "none",
+    "important"
+);
 }
-
     whiteCount.classList.toggle(
         "first-move-danger",
         !whiteFirstMoveDone &&
