@@ -1702,7 +1702,60 @@ justify-content: center !important;
         border: 2px solid #D4AF37 !important;
     }
 }
+/* PROFILET E LOJTAREVE - VETEM TELEFON */
+@media (max-width: 600px) {
 
+    #clockBoardArea > #blackClockArea > #blackPlayerProfile,
+    #clockBoardArea > #whiteClockArea > #whitePlayerProfile {
+        display: flex !important;
+        position: absolute !important;
+        left: auto !important;
+        right: calc(100% + 8px) !important;
+        top: 0 !important;
+        transform: none !important;
+
+        width: min(46vw, 230px) !important;
+        height: 44px !important;
+
+        margin: 0 !important;
+        padding: 4px 6px !important;
+        box-sizing: border-box !important;
+
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 5px !important;
+
+        border: 2px solid #D4AF37 !important;
+        border-radius: 8px !important;
+        white-space: nowrap !important;
+        z-index: 5 !important;
+    }
+
+    #blackPlayerProfile {
+        background: #171717 !important;
+        color: white !important;
+    }
+
+    #whitePlayerProfile {
+        background: #F2F0E9 !important;
+        color: #171717 !important;
+    }
+
+    .player-score-circle {
+        width: 17px !important;
+        height: 17px !important;
+        min-width: 17px !important;
+        border: 3px solid #D4AF37 !important;
+        border-radius: 50% !important;
+        margin-left: auto !important;
+    }
+
+    #blackPlayerPoints,
+    #whitePlayerPoints {
+        font-size: 13px !important;
+        color: inherit !important;
+    }
+}
 </style>
 </head>
 <body>
