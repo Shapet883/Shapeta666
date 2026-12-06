@@ -1577,7 +1577,131 @@ justify-content: center !important;
         grid-area: blackClock !important;
     }
 }
+/* 25 SEKONDAT BRENDA KUTISE SE ORES - VETEM TELEFON */
+@media (max-width: 600px) {
 
+    /* KUTITE E ORAVE */
+    #clockBoardArea > #blackClockArea,
+    #clockBoardArea > #whiteClockArea {
+        display: block !important;
+        position: relative !important;
+        width: 150px !important;
+        min-width: 150px !important;
+        max-width: 150px !important;
+        height: 44px !important;
+        min-height: 44px !important;
+        max-height: 44px !important;
+        margin: 8px auto !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+        left: 100px !important;
+        transform: none !important;
+        scale: 1 !important;
+        overflow: visible !important;
+    }
+
+    #clockBoardArea > #blackClockArea {
+        grid-area: blackClock !important;
+    }
+
+    #clockBoardArea > #whiteClockArea {
+        grid-area: whiteClock !important;
+    }
+
+    /* KUR TABELA RROTULLOHET */
+    #clockBoardArea.clock-flipped > #blackClockArea {
+        grid-area: whiteClock !important;
+    }
+
+    #clockBoardArea.clock-flipped > #whiteClockArea {
+        grid-area: blackClock !important;
+    }
+
+    /* ORA 05:00 */
+    #blackClockArea > #blackClock,
+    #whiteClockArea > #whiteClock {
+        display: flex !important;
+        position: absolute !important;
+        left: 0 !important;
+        right: auto !important;
+        top: 0 !important;
+        bottom: auto !important;
+        width: 150px !important;
+        min-width: 150px !important;
+        max-width: 150px !important;
+        height: 44px !important;
+        margin: 0 !important;
+        padding: 6px 0 !important;
+        box-sizing: border-box !important;
+        transform: none !important;
+        scale: 0.55 1 !important;
+        transform-origin: center center !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        border: 2px solid #D4AF37 !important;
+        border-radius: 8px !important;
+        background: #333 !important;
+        color: #fff !important;
+        font-size: 40px !important;
+        line-height: 1 !important;
+        font-weight: bold !important;
+        text-align: left !important;
+        white-space: nowrap !important;
+        z-index: 1 !important;
+    }
+
+    /* 25 SEKONDAT BRENDA KUTISE */
+    #blackClockArea > #blackFirstMove,
+    #whiteClockArea > #whiteFirstMove {
+        display: block !important;
+        position: absolute !important;
+        left: auto !important;
+        right: 34px !important;
+        top: 50% !important;
+        bottom: auto !important;
+        transform: translateY(-50%) !important;
+        width: 28px !important;
+        min-width: 28px !important;
+        max-width: 28px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+        font-size: 18px !important;
+        font-weight: bold !important;
+        line-height: 1 !important;
+        text-align: center !important;
+        color: #fff !important;
+        background: transparent !important;
+        border: 0 !important;
+        z-index: 3 !important;
+        white-space: nowrap !important;
+    }
+
+    /* ORA AKTIVE */
+    #blackClockArea > #blackClock.clock-active,
+    #whiteClockArea > #whiteClock.clock-active {
+        background: #000 !important;
+        border: 1px solid #00cc44 !important;
+        box-shadow: 0 0 3px rgba(0, 204, 68, 0.35) !important;
+    }
+
+    /* ALARMI I 25 SEKONDAVE */
+    #blackClockArea > #blackFirstMove.first-move-danger,
+    #whiteClockArea > #whiteFirstMove.first-move-danger {
+        color: #fff !important;
+        background: #222 !important;
+        border: 2px solid #ff2222 !important;
+        font-weight: bold !important;
+    }
+
+    /* 10 SEKONDAT E FUNDIT TE ORES */
+    #blackClockArea > #blackClock.clock-active.clock-danger,
+    #whiteClockArea > #whiteClock.clock-active.clock-danger {
+        background: #000 !important;
+        color: #ff2222 !important;
+        border: 2px solid #D4AF37 !important;
+    }
+}
 </style>
 </head>
 <body>
