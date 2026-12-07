@@ -1089,16 +1089,24 @@ top: 25px;
         align-items: flex-start !important;
         justify-content: center !important;
         gap: 10px !important;
-        width: fit-content !important;
+        width: min(850px, calc(100vw - 40px)) !important;
         margin: 20px auto !important;
     }
-
-    #board {
-        flex: 0 0 520px !important;
-        margin: 0  !important;
-    }
-
-    #sidePanel {
+#board {
+    flex: 0 1 520px !important;
+    width: min(520px, calc(100% - 315px)) !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+.square,
+.white-piece,
+.black-piece {
+    font-size: clamp(34px, 6vw, 56px) !important;
+}
+   
+ #sidePanel {
         display: flex !important;
         flex-direction: column !important;
         flex: 0 0 300px !important;
