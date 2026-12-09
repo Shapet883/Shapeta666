@@ -4889,7 +4889,8 @@ renderMoveHistory();
         blackRookRightMoved = false;
     }
 );
-document.getElementById("rulesToggle").addEventListener("click", function () {
+const rulesToggle = document.getElementById("rulesToggle");
+if (rulesToggle) rulesToggle.addEventListener("click", function () {
 const rulesGrid =
     document.querySelector("#chessRules .rules-grid");
 
