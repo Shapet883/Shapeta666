@@ -5059,5 +5059,69 @@ console.log("REGJISTRIMI: po provohet lidhja me Firebase");
   });
 console.log("CUBRELI CHESS KOSOVA - Firebase Connected!");
 </script>
+<button id="onlineChessButton" style="
+    position:fixed;
+    left:12px;
+    top:45%;
+    transform:translateY(-50%);
+    z-index:99999;
+    padding:12px 16px;
+    background:#171717;
+    color:white;
+    border:2px solid #D4AF37;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:grab;
+    touch-action:none;
+">
+    ♟ LOJA ONLINE
+</button>
+
+<script>
+(function () {
+    const btn = document.getElementById("onlineChessButton");
+    let offsetX = 0;
+    let offsetY = 0;
+
+    btn.addEventListener("pointerdown", function (e) {
+        const rect = btn.getBoundingClientRect();
+
+        offsetX = e.clientX - rect.left;
+        offsetY = e.clientY - rect.top;
+
+        btn.style.transform = "none";
+        btn.style.left = rect.left + "px";
+        btn.style.top = rect.top + "px";
+
+        btn.setPointerCapture(e.pointerId);
+        btn.style.cursor = "grabbing";
+        e.preventDefault();
+    });
+
+    btn.addEventListener("pointermove", function (e) {
+        if (!btn.hasPointerCapture(e.pointerId)) return;
+
+        const x = Math.max(0, Math.min(
+            window.innerWidth - btn.offsetWidth,
+            e.clientX - offsetX
+        ));
+
+        const y = Math.max(0, Math.min(
+            window.innerHeight - btn.offsetHeight,
+            e.clientY - offsetY
+        ));
+
+        btn.style.left = x + "px";
+        btn.style.top = y + "px";
+    });
+
+    function stopDragging() {
+        btn.style.cursor = "grab";
+    }
+
+    btn.addEventListener("pointerup", stopDragging);
+    btn.addEventListener("pointercancel", stopDragging);
+})();
+</script>
 </body>
 </html>
