@@ -4923,7 +4923,8 @@ rulesGrid.classList.toggle("rules-open");
  import {
     getFirestore,
     doc,
-    setDoc,
+    getDoc,
+  setDoc,
     collection,
     onSnapshot,
     updateDoc,
@@ -5045,18 +5046,53 @@ console.log("REGJISTRIMI: po provohet lidhja me Firebase");
     }
   });
 
-  onAuthStateChanged(auth, (user) => {
+  onAuthStateChanged(auth, async (user) => {
     if (user) {
-      registerBtn.style.display = "none";
-      loginBtn.style.display = "none";
-      logoutBtn.style.display = "inline-block";
-      showMessage("Je i kyçur në llogari! ♟️", "#55dd77");
+        registerBtn.style.display = "none";
+        loginBtn.style.display = "none";
+        logoutBtn.style.display = "inline-block";
+
+        try {
+            const playerRef = doc(db, "players", user.uid);
+            const playerSnap = await getDoc(playerRef);
+
+            let name = "LOJTARI";
+
+            if (playerSnap.exists()) {
+                name = playerSnap.data().name || "LOJTARI";
+            }
+
+            window.currentPlayerName = name;
+
+            const profileName =
+                document.getElementById("playerName");
+
+            if (profileName) {
+                profileName.textContent = name;
+            }
+
+            showMessage("Je i kyçur si " + name + "! ♟️", "#55dd77");
+
+        } catch (error) {
+            console.error("Gabim gjatë leximit të emrit:", error);
+            showMessage("Nuk u lexua emri nga Firestore.", "#ff5555");
+        }
+
     } else {
-      registerBtn.style.display = "inline-block";
-      loginBtn.style.display = "inline-block";
-      logoutBtn.style.display = "none";
+        registerBtn.style.display = "inline-block";
+        loginBtn.style.display = "inline-block";
+        logoutBtn.style.display = "none";
+
+        window.currentPlayerName = "";
+
+        const profileName =
+            document.getElementById("playerName");
+
+        if (profileName) {
+            profileName.textContent = "LOJTARI";
+        }
     }
-  });
+});
 console.log("CUBRELI CHESS KOSOVA - Firebase Connected!");
 </script>
 <button id="onlineChessButton" style="
