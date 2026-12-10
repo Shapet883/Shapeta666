@@ -5231,17 +5231,142 @@ console.log("CUBRELI CHESS KOSOVA - Firebase Connected!");
         btn.style.cursor = "grab";
     });
 
-    document.getElementById("createOnlineGame")
-        .addEventListener("click", function () {
-            document.getElementById("onlineGameMessage").textContent =
-                "Krijimi i lojës do të lidhet me Firestore.";
-        });
+   document.getElementById("createOnlineGame")
+    .addEventListener("click", async function () {
 
-    document.getElementById("joinOnlineGame")
-        .addEventListener("click", function () {
-            document.getElementById("onlineGameMessage").textContent =
-                "Bashkimi i lojës do të lidhet me Firestore.";
-        });
+        const message = document.getElementById("onlineGameMessage");
+
+        try {
+            const user = window.firebaseAuth?.currentUser;
+            const db = window.firebaseDB;
+            const name = (window.currentPlayerName || "").trim();
+
+            if (!user) {
+                throw new Error("Duhet të kyçesh në llogarinë tënde.");
+            }
+
+            if (!name || name === "LOJTARI") {
+                throw new Error("Nuk u gjet emri i lojtarit.");
+            }
+
+            const {
+                doc,
+                setDoc,
+                serverTimestamp
+            } = await import(
+                "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"
+            );
+
+            const characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            let roomCode = "";
+
+            for (let i = 0; i < 6; i++) {
+                roomCode += characters[
+                    Math.floor(Math.random() * characters.length)
+                ];
+            }
+
+            const roomRef = doc(db, "games", roomCode);
+
+            await setDoc(roomRef, {
+                roomCode: roomCode,
+                whiteUid: user.uid,
+                whiteName: name,
+                blackUid: null,
+                blackName: null,
+                status: "waiting",
+                fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+                turn: "white",
+                createdAt: serverTimestamp()
+            });
+
+            window.currentOnlineRoomCode = roomCode;
+
+            document.getElementById("whitePlayerName").textContent = name;
+
+            message.textContent =
+                "LOJA U KRIJUA! KODI: " + roomCode +
+                " — Prit lojtarin tjetër.";
+
+        } catch (error) {
+            console.error("Gabim gjatë krijimit të lojës:", error);
+            message.textContent = "Gabim: " + error.message;
+        }
+    });
+
+
+document.getElementById("joinOnlineGame")
+    .addEventListener("click", async function () {
+
+        const message = document.getElementById("onlineGameMessage");
+
+        try {
+            const user = window.firebaseAuth?.currentUser;
+            const db = window.firebaseDB;
+            const name = (window.currentPlayerName || "").trim();
+
+            if (!user) {
+                throw new Error("Duhet të kyçesh në llogarinë tënde.");
+            }
+
+            if (!name || name === "LOJTARI") {
+                throw new Error("Nuk u gjet emri i lojtarit.");
+            }
+
+            const code = document.getElementById("onlineRoomCode")
+                .value.trim().toUpperCase();
+
+            if (!/^[A-Z0-9]{6}$/.test(code)) {
+                throw new Error("Shkruaj një kod me 6 karaktere.");
+            }
+
+            const {
+                doc,
+                getDoc,
+                updateDoc
+            } = await import(
+                "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"
+            );
+
+            const roomRef = doc(db, "games", code);
+            const roomSnap = await getDoc(roomRef);
+
+            if (!roomSnap.exists()) {
+                throw new Error("Kjo lojë nuk ekziston.");
+            }
+
+            const room = roomSnap.data();
+
+            if (room.status !== "waiting" || room.blackUid !== null) {
+                throw new Error("Kjo lojë nuk pret më lojtarë.");
+            }
+
+            if (room.whiteUid === user.uid) {
+                throw new Error("Ti e ke krijuar këtë lojë.");
+            }
+
+            await updateDoc(roomRef, {
+                blackUid: user.uid,
+                blackName: name,
+                status: "active"
+            });
+
+            window.currentOnlineRoomCode = code;
+
+            document.getElementById("whitePlayerName").textContent =
+                room.whiteName;
+
+            document.getElementById("blackPlayerName").textContent =
+                name;
+
+            message.textContent =
+                "U BASHKOVE NË LOJË! KODI: " + code;
+
+        } catch (error) {
+            console.error("Gabim gjatë bashkimit në lojë:", error);
+            message.textContent = "Gabim: " + error.message;
+        }
+    }); 
 })();
 </script>
 </body>
