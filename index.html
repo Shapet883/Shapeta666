@@ -5080,26 +5080,91 @@ console.log("CUBRELI CHESS KOSOVA - Firebase Connected!");
 <script>
 (function () {
     const btn = document.getElementById("onlineChessButton");
+
     let offsetX = 0;
     let offsetY = 0;
+    let startX = 0;
+    let startY = 0;
+    let dragging = false;
+    let moved = false;
+
+    const panel = document.createElement("div");
+    panel.id = "onlineChessMenu";
+    panel.style.cssText = `
+        display:none;
+        position:fixed;
+        z-index:100000;
+        width:240px;
+        padding:14px;
+        background:#171717;
+        color:white;
+        border:2px solid #D4AF37;
+        border-radius:10px;
+        box-sizing:border-box;
+        text-align:center;
+    `;
+
+    panel.innerHTML = `
+        <button id="createOnlineGame" style="width:100%;padding:10px;margin-bottom:10px;">
+            KRIJO LOJË ONLINE
+        </button>
+
+        <input id="onlineRoomCode"
+            type="text"
+            placeholder="KODI I LOJËS"
+            style="width:95%;padding:9px;box-sizing:border-box;margin-bottom:10px;">
+
+        <button id="joinOnlineGame" style="width:100%;padding:10px;">
+            BASHKOHU NË LOJË
+        </button>
+
+        <p id="onlineGameMessage"></p>
+    `;
+
+    document.body.appendChild(panel);
+
+    function openPanel() {
+        const r = btn.getBoundingClientRect();
+
+        panel.style.left = Math.min(
+            r.right + 8,
+            window.innerWidth - 250
+        ) + "px";
+
+        panel.style.top = Math.max(
+            8,
+            Math.min(r.top, window.innerHeight - 190)
+        ) + "px";
+
+        panel.style.display =
+            panel.style.display === "none" ? "block" : "none";
+    }
 
     btn.addEventListener("pointerdown", function (e) {
-        const rect = btn.getBoundingClientRect();
+        const r = btn.getBoundingClientRect();
 
-        offsetX = e.clientX - rect.left;
-        offsetY = e.clientY - rect.top;
+        offsetX = e.clientX - r.left;
+        offsetY = e.clientY - r.top;
+
+        startX = e.clientX;
+        startY = e.clientY;
+        dragging = true;
+        moved = false;
 
         btn.style.transform = "none";
-        btn.style.left = rect.left + "px";
-        btn.style.top = rect.top + "px";
-
         btn.setPointerCapture(e.pointerId);
-        btn.style.cursor = "grabbing";
         e.preventDefault();
     });
 
     btn.addEventListener("pointermove", function (e) {
-        if (!btn.hasPointerCapture(e.pointerId)) return;
+        if (!dragging) return;
+
+        if (Math.abs(e.clientX - startX) > 5 ||
+            Math.abs(e.clientY - startY) > 5) {
+            moved = true;
+        }
+
+        if (!moved) return;
 
         const x = Math.max(0, Math.min(
             window.innerWidth - btn.offsetWidth,
@@ -5115,12 +5180,32 @@ console.log("CUBRELI CHESS KOSOVA - Firebase Connected!");
         btn.style.top = y + "px";
     });
 
-    function stopDragging() {
-        btn.style.cursor = "grab";
-    }
+    btn.addEventListener("pointerup", function () {
+        dragging = false;
 
-    btn.addEventListener("pointerup", stopDragging);
-    btn.addEventListener("pointercancel", stopDragging);
+        if (!moved) {
+            openPanel();
+        }
+
+        btn.style.cursor = "grab";
+    });
+
+    btn.addEventListener("pointercancel", function () {
+        dragging = false;
+        btn.style.cursor = "grab";
+    });
+
+    document.getElementById("createOnlineGame")
+        .addEventListener("click", function () {
+            document.getElementById("onlineGameMessage").textContent =
+                "Krijimi i lojës do të lidhet me Firestore.";
+        });
+
+    document.getElementById("joinOnlineGame")
+        .addEventListener("click", function () {
+            document.getElementById("onlineGameMessage").textContent =
+                "Bashkimi i lojës do të lidhet me Firestore.";
+        });
 })();
 </script>
 </body>
