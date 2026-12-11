@@ -5141,6 +5141,21 @@ console.log("CUBRELI CHESS KOSOVA - Firebase Connected!");
     `;
 
     panel.innerHTML = `
+    <div id="onlineMainChoices">
+        <button id="openRegisterChoice" style="width:100%;padding:11px;margin-bottom:9px;">
+            🆔 REGJISTROHU
+        </button>
+
+        <button id="openOnlineChoice" style="width:100%;padding:11px;">
+            🎯 LOJA ONLINE
+        </button>
+    </div>
+
+    <div id="onlineGameOptions" style="display:none;">
+        <button id="backToOnlineChoices" style="width:100%;padding:8px;margin-bottom:10px;">
+            ← KTHEHU
+        </button>
+
         <button id="createOnlineGame" style="width:100%;padding:10px;margin-bottom:10px;">
             KRIJO LOJË ONLINE
         </button>
@@ -5155,7 +5170,8 @@ console.log("CUBRELI CHESS KOSOVA - Firebase Connected!");
         </button>
 
         <p id="onlineGameMessage"></p>
-    `;
+    </div>
+`;
 
     document.body.appendChild(panel);
 
@@ -5230,7 +5246,23 @@ console.log("CUBRELI CHESS KOSOVA - Firebase Connected!");
         dragging = false;
         btn.style.cursor = "grab";
     });
+document.getElementById("openRegisterChoice")
+    .addEventListener("click", function () {
+        panel.style.display = "none";
+        document.getElementById("openPlayerAccount").click();
+    });
 
+document.getElementById("openOnlineChoice")
+    .addEventListener("click", function () {
+        document.getElementById("onlineMainChoices").style.display = "none";
+        document.getElementById("onlineGameOptions").style.display = "block";
+    });
+
+document.getElementById("backToOnlineChoices")
+    .addEventListener("click", function () {
+        document.getElementById("onlineGameOptions").style.display = "none";
+        document.getElementById("onlineMainChoices").style.display = "block";
+    });
    document.getElementById("createOnlineGame")
     .addEventListener("click", async function () {
 
