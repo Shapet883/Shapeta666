@@ -2106,7 +2106,12 @@ function startFirstMoveClock() {
 
     firstMoveInterval = setInterval(function () {
 
-        if (gameOver) {
+     if (window.currentOnlineRoomCode) {
+    clearInterval(firstMoveInterval);
+    firstMoveInterval = null;
+    return;
+}  
+     if (gameOver) {
             clearInterval(firstMoveInterval);
             firstMoveInterval = null;
             return;
@@ -4890,9 +4895,23 @@ blackFirstMoveDone = false;
 updateFirstMoveClock();
 
 /* RINIS NUMËRIMIN 25 SEKONDA */
+window.currentOnlineRoomCode = null;
 startFirstMoveClock();
-
   document.getElementById("gameResult").textContent = "";      
+        lastDoubleStep = null;
+moveHistory = [];
+renderMoveHistory();
+        whiteKingMoved = false;
+        blackKingMoved = false;
+
+        whiteRookLeftMoved = false;
+        whiteRookRightMoved = false;
+
+        blackRookLeftMoved = false;
+        blackRookRightMoved = false;
+    }
+);
+     document.getElementById("gameResult").textContent = "";      
         lastDoubleStep = null;
 moveHistory = [];
 renderMoveHistory();
