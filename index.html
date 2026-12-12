@@ -2106,16 +2106,11 @@ function startFirstMoveClock() {
 
     firstMoveInterval = setInterval(function () {
 
-     if (window.currentOnlineRoomCode) {
-    clearInterval(firstMoveInterval);
-    firstMoveInterval = null;
-    return;
-}  
-     if (gameOver) {
-            clearInterval(firstMoveInterval);
-            firstMoveInterval = null;
-            return;
-        }
+      if (gameOver) {
+        clearInterval(firstMoveInterval);
+        firstMoveInterval = null;
+        return;
+    } 
 
         /* AFATI I BARDHIT */
         if (whiteTurn && !whiteFirstMoveDone) {
