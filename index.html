@@ -2106,11 +2106,11 @@ function startFirstMoveClock() {
 
     firstMoveInterval = setInterval(function () {
 
-      if (gameOver) {
-        clearInterval(firstMoveInterval);
-        firstMoveInterval = null;
-        return;
-    } 
+        if (gameOver) {
+            clearInterval(firstMoveInterval);
+            firstMoveInterval = null;
+            return;
+        }
 
         /* AFATI I BARDHIT */
         if (whiteTurn && !whiteFirstMoveDone) {
@@ -4858,8 +4858,8 @@ coordinateSquares.forEach(function (square, index) {
             ) {
 
                 squares[i]
-                  .classList
-                  .add("black-piece");
+                    .classList
+                    .add("black-piece");
             }
         }
  squares.forEach(function (square) {
@@ -4890,23 +4890,9 @@ blackFirstMoveDone = false;
 updateFirstMoveClock();
 
 /* RINIS NUMËRIMIN 25 SEKONDA */
-window.currentOnlineRoomCode = null;
 startFirstMoveClock();
+
   document.getElementById("gameResult").textContent = "";      
-        lastDoubleStep = null;
-moveHistory = [];
-renderMoveHistory();
-        whiteKingMoved = false;
-        blackKingMoved = false;
-
-        whiteRookLeftMoved = false;
-        whiteRookRightMoved = false;
-
-        blackRookLeftMoved = false;
-        blackRookRightMoved = false;
-    }
-);
-     document.getElementById("gameResult").textContent = "";      
         lastDoubleStep = null;
 moveHistory = [];
 renderMoveHistory();
