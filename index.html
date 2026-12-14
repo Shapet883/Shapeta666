@@ -369,20 +369,28 @@ user-select: none !important;
     left: 50% !important;
     transform: translate(-50%, -50%) !important;
     z-index: 999999 !important;
+
     display: block !important;
-    width: max-content !important;
-    max-width: none !important;
-    background: rgba(90, 90, 90, 0.90) !important;
+    width: min(340px, calc(100vw - 30px)) !important;
+    box-sizing: border-box !important;
+
+    background: #171717 !important;
     color: #fff !important;
-    border: 3px solid red !important;
-    outline: 2px solid #D4AF37 !important;
-    outline-offset: 3px !important;
-    box-shadow: 0 0 8px rgba(212, 175, 55, 0.45) !important;
-    border-radius: 8px !important;
-    padding: 12px 25px !important;
+
+    border: 4px solid #ff2222 !important;
+    outline: none !important;
+
+    box-shadow: 0 0 14px rgba(255, 0, 0, 0.35) !important;
+    border-radius: 12px !important;
+
+    padding: 20px 14px !important;
     font-size: 25px !important;
     font-weight: bold !important;
-    white-space: nowrap !important;
+
+    white-space: normal !important;
+    text-align: center !important;
+    line-height: 1.4 !important;
+
     pointer-events: none !important;
 }
  .square {
@@ -3707,13 +3715,56 @@ if (isCheckmate(whiteTurn)) {
     clearInterval(clockInterval);
     clockInterval = null;
 
-    const board = document.getElementById("board");
-    const matAlert = document.createElement("div");
+   const board = document.getElementById("board");
+const matAlert = document.createElement("div");
 
-    matAlert.className = "mat-board-alert";
-    matAlert.innerHTML = '<span style="color:#ff3333 !important; font-weight:bold; font-size:1.3em">';
-matAlert.innerHTML += '<span style="color:#ff3333">✖ MAT !</span></span>';
+matAlert.className = "mat-board-alert";
 
+const winner = whiteTurn ? "I ZI" : "I BARDHI";
+const result = whiteTurn ? "0–1" : "1–0";
+const winnerColor = whiteTurn ? "#ff3333" : "#00e676";
+
+matAlert.innerHTML = `
+    <div style="
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:10px;
+    ">
+        <div style="
+            color:#D4AF37;
+            font-size:30px;
+            font-weight:bold;
+        ">
+            MAT!
+        </div>
+
+        <div style="
+            width:105px;
+            height:105px;
+            border:4px solid #ff2222;
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:white;
+            font-size:34px;
+            font-weight:bold;
+            box-sizing:border-box;
+        ">
+            ${result}
+        </div>
+
+        <div style="
+            color:${winnerColor};
+            font-size:25px;
+            font-weight:bold;
+            white-space:nowrap;
+        ">
+            FITON ${winner}
+        </div>
+    </div>
+`; 
     matAlert.style.setProperty(
     "transform",
     boardFlipped
@@ -3738,7 +3789,23 @@ matAlert.innerHTML += '<span style="color:#ff3333">✖ MAT !</span></span>';
     const patAlert = document.createElement("div");
 
     patAlert.className = "mat-board-alert";
-    patAlert.innerHTML = '<span style="color:#87CEFA; font-weight:bold">PAT 🤝</span>';
+    patAlert.innerHTML = `
+    <div style="
+        width:105px;
+        height:105px;
+        border:4px solid #ff2222;
+        border-radius:50%;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        color:white;
+        font-size:34px;
+        font-weight:bold;
+        box-sizing:border-box;
+    ">
+        ½–½
+    </div>
+`;
 
     patAlert.style.setProperty(
         "transform",
