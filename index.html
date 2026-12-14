@@ -2359,27 +2359,86 @@ if (pieces[i] !== "") {
     board.appendChild(square);
 }
 
-
-/* MERR FIGURËN PA KOORDINATA */
+ /* MERR FIGURËN PA KOORDINATA */
 
 function getPiece(square) {
     return square.textContent;
 }
+
+
+/* PRANO POZICIONIN NGA LOJA ONLINE */
+
+window.applyOnlineGameState = function (data) {
+
+    if (!data || !Array.isArray(data.board)) return;
+
+    const squares = document.querySelectorAll(".square");
+
+    if (squares.length !== 64 || data.board.length !== 64) return;
+
+    selectedSquare = null;
+
+    squares.forEach(function (square, index) {
+
+        const piece = data.board[index] || "";
+
+        square.textContent = piece;
+
+        square.classList.remove(
+            "white-piece",
+            "black-piece",
+            "king-piece",
+            "selected"
+        );
+
+        if (piece !== "") {
+
+            if ("♔♕♖♗♘♙".includes(piece)) {
+                square.classList.add("white-piece");
+            } else {
+                square.classList.add("black-piece");
+            }
+
+            if (piece === "♔" || piece === "♚") {
+                square.classList.add("king-piece");
+            }
+        }
+    });
+
+    whiteTurn = data.turn === "white";
+
+    moveHistory = data.moveHistory || [];
+
+    lastDoubleStep = data.lastDoubleStep ?? null;
+
+    whiteKingMoved = data.whiteKingMoved;
+    blackKingMoved = data.blackKingMoved;
+
+    whiteFirstMoveDone = data.whiteFirstMoveDone;
+    blackFirstMoveDone = data.blackFirstMoveDone;
+
+    renderMoveHistory();
+    updateClocks();
+    updateFirstMoveClock();
+};
+
+
 /* BUTONI DHE RREGULLAT - VETËM KOMPJUTER */
 
 
 
-    const rulesButton = document.createElement("button");
-    rulesButton.id = "chessRulesButton";
-    rulesButton.innerHTML = `
-    <img src="Hyjnesha.pgn..jpg"
-         alt="Hyjnesha në Fron"
-         width="50"
-         height="50"
-         style="border:2px solid #d4af37;
-                border-radius:50%;
-                object-fit:cover;
-                box-sizing:border-box;">
+    
+ const rulesButton = document.createElement("button");
+ rulesButton.id = "chessRulesButton";
+ rulesButton.innerHTML = `
+ <img src="Hyjnesha.pgn..jpg"
+ alt="Hyjnesha në Fron"
+ width="50"
+ height="50"
+ style="border:2px solid #d4af37;
+ border-radius:50%;
+ object-fit:cover;
+ box-sizing:border-box;">
 `;
 
     rulesButton.style.cssText = `
@@ -2611,7 +2670,17 @@ async function handleSquareClick(square, index) {
     if (gameOver) {
         return;
     }
-    const squares =
+  if (
+    window.currentOnlineRoomCode &&
+    window.currentOnlineColor &&
+    (
+        (whiteTurn && window.currentOnlineColor !== "white") ||
+        (!whiteTurn && window.currentOnlineColor !== "black")
+    )
+) {
+    return;
+}  
+ const squares =
         Array.from(
             document.querySelectorAll(".square")
         );
@@ -3519,8 +3588,6 @@ if (whiteTurn && !whiteFirstMoveDone) {
 
     updateFirstMoveClock();
 }
-
-
 /* PËRFUNDO LËVIZJEN E PARË TË ZIUT */
 
 if (!whiteTurn && !blackFirstMoveDone) {
@@ -3529,8 +3596,6 @@ if (!whiteTurn && !blackFirstMoveDone) {
 
     updateFirstMoveClock();
 }
-
-
 /* NDËRRO RADHËN */
 
 whiteTurn = !whiteTurn;
@@ -3540,7 +3605,6 @@ document.getElementById("whiteClock")
  document.getElementById("blackClock")
     .classList.toggle("clock-active", !whiteTurn);  
 
-                      
 /* TË DY KANË BËRË LËVIZJEN E PARË */
 
 if (
@@ -3587,7 +3651,9 @@ setTimeout(function () {
 }, 5000);
 
     selectedSquare = null;
-
+if (window.publishOnlineGameState) {
+    await window.publishOnlineGameState();
+}
     return;
 }
 /* PASTRO SHAHUN E VJETËR */
@@ -3684,14 +3750,18 @@ matAlert.innerHTML += '<span style="color:#ff3333">✖ MAT !</span></span>';
 
     board.appendChild(patAlert);
 
-    setTimeout(function () {
+     setTimeout(function () {
         patAlert.remove();
     }, 5000);
 }
 
+if (window.publishOnlineGameState) {
+    await window.publishOnlineGameState();
 }
 
-function playMoveSound() {
+}
+
+function playMoveSound() { 
 
     const audioContext =
         new (window.AudioContext || window.webkitAudioContext)();
@@ -5295,10 +5365,108 @@ document.getElementById("backToOnlineChoices")
         document.getElementById("onlineGameOptions").style.display = "none";
         document.getElementById("onlineMainChoices").style.display = "block";
     });
-   document.getElementById("createOnlineGame")
+ /* DËGJO NDRYSHIMET E LOJËS ONLINE */
+
+let stopOnlineRoomListener = null;
+
+async function listenToOnlineRoom(roomCode) {
+
+    const { doc, onSnapshot } = await import(
+        "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"
+    );
+
+    if (stopOnlineRoomListener) {
+        stopOnlineRoomListener();
+        stopOnlineRoomListener = null;
+    }
+
+    const roomRef = doc(
+        window.firebaseDB,
+        "games",
+        roomCode
+    );
+
+    stopOnlineRoomListener = onSnapshot(
+        roomRef,
+        function (roomSnap) {
+
+            if (!roomSnap.exists()) return;
+
+            const data = roomSnap.data();
+
+            if (typeof window.applyOnlineGameState === "function") {
+                window.applyOnlineGameState(data);
+            }
+
+            if (data.whiteName) {
+                document.getElementById("whitePlayerName").textContent =
+                    data.whiteName;
+            }
+
+            if (data.blackName) {
+                document.getElementById("blackPlayerName").textContent =
+                    data.blackName;
+            }
+        },
+        function (error) {
+            console.error("Gabim në dëgjimin e lojës:", error);
+        }
+    );
+}  
+  function (error) {
+            console.error("Gabim në dëgjimin e lojës:", error);
+        }
+    );
+}  
+/* DËRGO POZICIONIN NË FIREBASE */
+
+window.publishOnlineGameState = async function () {
+
+    if (!window.currentOnlineRoomCode) return;
+
+    try {
+
+        const { doc, updateDoc } = await import(
+            "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"
+        );
+
+        const squares = Array.from(
+            document.querySelectorAll(".square")
+        );
+
+        if (squares.length !== 64) return;
+
+        await updateDoc(
+            doc(
+                window.firebaseDB,
+                "games",
+                window.currentOnlineRoomCode
+            ),
+            {
+                board: squares.map(square => square.textContent),
+                turn: whiteTurn ? "white" : "black",
+                moveHistory: moveHistory,
+                lastDoubleStep: lastDoubleStep ?? null,
+                whiteKingMoved: whiteKingMoved,
+                blackKingMoved: blackKingMoved,
+                whiteFirstMoveDone: whiteFirstMoveDone,
+                blackFirstMoveDone: blackFirstMoveDone
+            }
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Gabim gjatë dërgimit të lëvizjes:",
+            error
+        );
+
+    }
+}; 
+ document.getElementById("createOnlineGame")
     .addEventListener("click", async function () {
 
-        const message = document.getElementById("onlineGameMessage");
+        const message = document.getElementById("onlineGameMessage"); 
 
         try {
             const user = window.firebaseAuth?.currentUser;
@@ -5339,14 +5507,30 @@ document.getElementById("backToOnlineChoices")
                 blackUid: null,
                 blackName: null,
                 status: "waiting",
-                fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-                turn: "white",
-                createdAt: serverTimestamp()
+fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+turn: "white",
+
+board: Array.from(
+    document.querySelectorAll(".square")
+).map(square => square.textContent),
+
+moveHistory: [],
+
+lastDoubleStep: null,
+
+whiteKingMoved: false,
+blackKingMoved: false,
+
+whiteFirstMoveDone: false,
+blackFirstMoveDone: false,
+
+createdAt: serverTimestamp()
             });
 
             window.currentOnlineRoomCode = roomCode;
-
-            document.getElementById("whitePlayerName").textContent = name;
+window.currentOnlineColor = "white";
+await listenToOnlineRoom(roomCode);           
+         document.getElementById("whitePlayerName").textContent = name;
 
             message.textContent =
                 "LOJA U KRIJUA! KODI: " + roomCode +
@@ -5415,16 +5599,17 @@ document.getElementById("joinOnlineGame")
                 status: "active"
             });
 
-            window.currentOnlineRoomCode = code;
+window.currentOnlineRoomCode = code;
+window.currentOnlineColor = "black";
+await listenToOnlineRoom(code);            
+document.getElementById("whitePlayerName").textContent =
+room.whiteName;
 
-            document.getElementById("whitePlayerName").textContent =
-                room.whiteName;
+document.getElementById("blackPlayerName").textContent =
+name;
 
-            document.getElementById("blackPlayerName").textContent =
-                name;
-
-            message.textContent =
-                "U BASHKOVE NË LOJË! KODI: " + code;
+message.textContent =
+"U BASHKOVE NË LOJË! KODI: " + code;
 
         } catch (error) {
             console.error("Gabim gjatë bashkimit në lojë:", error);
