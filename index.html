@@ -4881,7 +4881,51 @@ document.getElementById("resignButton").addEventListener(
         const resignAlert = document.createElement("div");
 
         resignAlert.className = "mat-board-alert";
+const resignWinner = whiteTurn ? "I ZIU" : "I BARDHI";
+const resignResult = whiteTurn ? "0–1" : "1–0";
+const resignWinnerColor = whiteTurn ? "#ff3333" : "#00e676";
 
+resignAlert.innerHTML = `
+    <div style="
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:10px;
+    ">
+        <div style="
+            color:#D4AF37;
+            font-size:30px;
+            font-weight:bold;
+        ">
+            DORËZIM!
+        </div>
+
+        <div style="
+            width:105px;
+            height:105px;
+            border:4px solid #ff2222;
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:white;
+            font-size:34px;
+            font-weight:bold;
+            box-sizing:border-box;
+        ">
+            ${resignResult}
+        </div>
+
+        <div style="
+            color:${resignWinnerColor};
+            font-size:25px;
+            font-weight:bold;
+            white-space:nowrap;
+        ">
+            FITON ${resignWinner}
+        </div>
+    </div>
+`;
         resignAlert.innerHTML = `
             <div style="display:flex; flex-direction:column; align-items:center; gap:5px;">
                 <span style="color:#D4AF37; font-weight:bold; font-size:1.3em;">
