@@ -5738,11 +5738,12 @@ document.getElementById("joinOnlineGame")
                 throw new Error("Ti e ke krijuar këtë lojë.");
             }
 
-            await updateDoc(roomRef, {
-                blackUid: user.uid,
-                blackName: name,
-                status: "active"
-            });
+ await updateDoc(roomRef, {
+    blackUid: user.uid,
+    blackName: name,
+    status: "active",
+    firstMoveStartAt: serverTimestamp()
+});
 
 window.currentOnlineRoomCode = code;
 window.currentOnlineColor = "black";
