@@ -5750,10 +5750,11 @@ document.getElementById("joinOnlineGame")
             }
 
             const {
-                doc,
-                getDoc,
-                updateDoc
-            } = await import(
+    doc,
+    getDoc,
+    updateDoc,
+    serverTimestamp
+} = await import(
                 "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"
             );
 
