@@ -2120,8 +2120,43 @@ function startFirstMoveClock() {
             return;
         }
 
-        /* AFATI I BARDHIT */
+       /* LOJA ONLINE - KOHA E PËRBASHKËT */
+
+if (window.currentOnlineRoomCode) {
+
+    if (!window.onlineFirstMoveStartAt) {
+        return;
+    }
+
+            const elapsed = Math.floor(
+                (Date.now() - window.onlineFirstMoveStartAt) / 1000
+            );
+
+            const remaining = Math.max(0, 25 - elapsed);
+
+            if (whiteTurn && !whiteFirstMoveDone) {
+                whiteFirstMoveTime = remaining;
+            }
+
+            if (!whiteTurn && !blackFirstMoveDone) {
+                blackFirstMoveTime = remaining;
+            }
+
+            updateFirstMoveClock();
+
+            if (remaining <= 0) {
+                clearInterval(firstMoveInterval);
+                firstMoveInterval = null;
+                gameOver = true;
+            }
+
+            return;
+        }
+
+        /* LOJA LOKALE - NUMËRIMI EKZISTUES */
+
         if (whiteTurn && !whiteFirstMoveDone) {
+
             if (whiteFirstMoveTime <= 0) {
                 clearInterval(firstMoveInterval);
                 firstMoveInterval = null;
@@ -2134,8 +2169,8 @@ function startFirstMoveClock() {
             updateFirstMoveClock();
         }
 
-        /* AFATI I ZIUT */
         if (!whiteTurn && !blackFirstMoveDone) {
+
             if (blackFirstMoveTime <= 0) {
                 clearInterval(firstMoveInterval);
                 firstMoveInterval = null;
