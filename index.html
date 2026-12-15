@@ -5607,7 +5607,7 @@ window.publishOnlineGameState = async function () {
 
     try {
 
-        const { doc, updateDoc } = await import(
+        const { doc, updateDoc, serverTimestamp } = await import(
             "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"
         );
 
@@ -5631,7 +5631,11 @@ window.publishOnlineGameState = async function () {
                 whiteKingMoved: whiteKingMoved,
                 blackKingMoved: blackKingMoved,
                 whiteFirstMoveDone: whiteFirstMoveDone,
-                blackFirstMoveDone: blackFirstMoveDone
+blackFirstMoveDone: blackFirstMoveDone,
+
+...(whiteFirstMoveDone && !blackFirstMoveDone
+    ? { firstMoveStartAt: serverTimestamp() }
+    : {})
             }
         );
 
