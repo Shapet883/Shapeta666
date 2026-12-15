@@ -2213,14 +2213,46 @@ console.log(
                 <circle cx="50" cy="50" r="5" fill="#D4AF37"/>
             </svg>
 
-            <div style="display:flex; flex-direction:column; align-items:center; gap:5px;">
-                <span style="color:#ff3333; font-weight:bold;">
-                    KOHA MBAROI!
-                </span>
-                <span style="color:#D4AF37; font-size:28px;">
-                    ${whiteTime <= 0 ? "0–1" : "1–0"}
-                </span>
-            </div>
+     
+<div style="
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+">
+    <div style="
+        color:#D4AF37;
+        font-size:30px;
+        font-weight:bold;
+    ">
+        KOHA MBAROI!
+    </div>
+
+    <div style="
+        width:105px;
+        height:105px;
+        border:4px solid #ff2222;
+        border-radius:50%;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        color:white;
+        font-size:34px;
+        font-weight:bold;
+        box-sizing:border-box;
+    ">
+        ${whiteTime <= 0 ? "0–1" : "1–0"}
+    </div>
+
+    <div style="
+        color:${whiteTime <= 0 ? "#ff3333" : "#00e676"};
+        font-size:25px;
+        font-weight:bold;
+        white-space:nowrap;
+    ">
+        FITON ${whiteTime <= 0 ? "I ZIU" : "I BARDHI"}
+    </div>
+</div>
         </div>
     `;
 
