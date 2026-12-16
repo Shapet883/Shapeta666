@@ -5367,9 +5367,9 @@ console.log("REGJISTRIMI: po provohet lidhja me Firebase");
 });
 console.log("CUBRELI CHESS KOSOVA - Firebase Connected!");
 </script>
-<button id="gameManagementButton" title="MENAXHIMI I LOJËS" style="
+<button id="onlineChessButton" style="
     position:fixed;
-    left:260px;
+    left:200px;
     top:12%;
     transform:translateY(-50%);
     z-index:99999;
@@ -5380,31 +5380,24 @@ console.log("CUBRELI CHESS KOSOVA - Firebase Connected!");
     align-items:center;
     justify-content:center;
     background:#171717;
+    color:white;
     border:2px solid #D4AF37;
     border-radius:9px;
-    cursor:pointer;
+    font-size:29px;
+    line-height:1;
+    cursor:grab;
+    touch-action:none;
 ">
-    <svg viewBox="0 0 64 64" width="40" height="40"
-         xmlns="http://www.w3.org/2000/svg">
-        <path d="M15 9 L8 5 L10 16 L19 19 L27 13
-                 L37 16 L42 26 L37 33 L44 41
-                 L37 49 L25 47 L19 38 L12 29 L15 20 Z"
-              fill="#D4AF37" stroke="#F5D77A" stroke-width="1.5"/>
-        <circle cx="25" cy="16" r="2" fill="#171717"/>
-        <path d="M24 47 L20 58 H29 L34 47 Z"
-              fill="#D4AF37"/>
-        <path d="M35 45 L39 58 H48 L43 40 Z"
-              fill="#D4AF37"/>
-        <path d="M17 59 H49 V62 H17 Z" fill="#D4AF37"/>
-        <g transform="translate(47 46)">
-            <path d="M-2 -12 H2 L3 -8 L7 -7 L10 -10
-                     L13 -5 L10 -2 L10 2 L13 5 L10 9
-                     L6 7 L2 9 L2 13 H-2 L-3 9
-                     L-7 7 L-10 10 L-13 5 L-10 2
-                     L-10 -2 L-13 -5 L-10 -9 L-6 -7 L-3 -9 Z"
-                  fill="#D4AF37"/>
-            <circle r="5" fill="#171717" stroke="#F5D77A"/>
+    <svg viewBox="0 0 64 64" width="34" height="34" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 23 L32 7 L59 23 Z" fill="#D4AF37" stroke="#D4AF37" stroke-width="2"/>
+        <path d="M9 25 H55 V30 H9 Z" fill="#D4AF37"/>
+        <g fill="#eeeeee" stroke="#D4AF37" stroke-width="1.5">
+            <rect x="12" y="31" width="7" height="23"/>
+            <rect x="24.5" y="31" width="7" height="23"/>
+            <rect x="37" y="31" width="7" height="23"/>
+            <rect x="49" y="31" width="5" height="23"/>
         </g>
+        <path d="M7 55 H57 V60 H7 Z" fill="#D4AF37"/>
     </svg>
 </button>
 <script>
