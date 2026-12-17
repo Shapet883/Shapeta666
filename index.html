@@ -1804,7 +1804,16 @@ justify-content: center !important;
         margin-right: 0 !important;
     }
 }
-
+/* BUTONI MENAXHIMI - VETËM KOMPJUTER */
+@media (min-width: 601px) {
+    #gameManagementButton {
+        position: fixed;
+        left: calc(50% - 325px);
+        top: 72%;
+        transform: translateY(-50%);
+        z-index: 99999;
+    }
+}
 </style>
 </head>
 <body>
@@ -1918,6 +1927,21 @@ border-radius:12px;
     </section>
 
 </div>
+<button id="gameManagementButton"
+        title="MENAXHIMI I LOJËS"
+        style="
+            width:52px;
+            height:52px;
+            padding:3px;
+            background:#171717;
+            border:2px solid #D4AF37;
+            border-radius:9px;
+            cursor:pointer;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        ">
+</button>
  <div id="board"></div>
  
 <div id="sidePanel">
