@@ -5201,7 +5201,79 @@ renderMoveHistory();
         blackRookRightMoved = false;
     }
 );
-const rulesToggle = document.getElementById("rulesToggle");
+/* MENAXHIMI I LOJËS */
+
+const gameManagementButton =
+    document.getElementById("gameManagementButton");
+
+const gameManagementMenu = document.createElement("div");
+
+gameManagementMenu.id = "gameManagementMenu";
+
+gameManagementMenu.style.cssText = `
+    display:none;
+    position:fixed;
+    z-index:100000;
+    width:245px;
+    padding:12px;
+    background:#171717;
+    border:2px solid #D4AF37;
+    border-radius:10px;
+    box-sizing:border-box;
+    color:white;
+    text-align:center;
+    box-shadow:0 4px 15px rgba(0,0,0,0.6);
+`;
+
+gameManagementMenu.innerHTML = `
+    <div style="
+        color:#D4AF37;
+        font-size:18px;
+        font-weight:bold;
+        padding:8px;
+        border-bottom:1px solid #D4AF37;
+        margin-bottom:8px;
+    ">
+        MENAXHIMI I LOJËS
+    </div>
+
+    <div style="padding:12px;border-bottom:1px solid #555;">
+        KUNDËRSHTARI I RI
+    </div>
+
+    <div style="padding:12px;border-bottom:1px solid #555;">
+        REVANSH
+    </div>
+
+    <div style="padding:12px;border-bottom:1px solid #555;">
+        HISTORIKU I NDESHJEVE
+    </div>
+
+    <div style="padding:12px;color:#ff7777;">
+        ANULO LOJËN
+    </div>
+`;
+
+document.body.appendChild(gameManagementMenu);
+
+gameManagementButton.addEventListener("click", function () {
+
+    if (gameManagementMenu.style.display === "block") {
+        gameManagementMenu.style.display = "none";
+        return;
+    }
+
+    const r = gameManagementButton.getBoundingClientRect();
+
+    gameManagementMenu.style.left =
+        Math.min(r.right + 8, window.innerWidth - 253) + "px";
+
+    gameManagementMenu.style.top =
+        Math.max(8, Math.min(r.top, window.innerHeight - 220)) + "px";
+
+    gameManagementMenu.style.display = "block";
+});
+ const rulesToggle = document.getElementById("rulesToggle");
 if (rulesToggle) rulesToggle.addEventListener("click", function () {
 const rulesGrid =
     document.querySelector("#chessRules .rules-grid");
