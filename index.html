@@ -5268,8 +5268,20 @@ gameManagementButton.addEventListener("click", function () {
     gameManagementMenu.style.left =
         Math.min(r.right + 8, window.innerWidth - 253) + "px";
 
-    gameManagementMenu.style.top =
-        Math.max(8, Math.min(r.top, window.innerHeight - 220)) + "px";
+    const menuHeight = gameManagementMenu.offsetHeight;
+
+let menuTop = r.top;
+
+if (menuTop + menuHeight > window.innerHeight - 8) {
+    menuTop = r.bottom - menuHeight;
+}
+
+menuTop = Math.max(
+    8,
+    Math.min(menuTop, window.innerHeight - menuHeight - 8)
+);
+
+gameManagementMenu.style.top = menuTop + "px";
 
     gameManagementMenu.style.display = "block";
 });
