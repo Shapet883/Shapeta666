@@ -5604,60 +5604,9 @@ console.log("CUBRELI CHESS KOSOVA - Firebase Connected!");
             panel.style.display === "none" ? "block" : "none";
     }
 
-    btn.addEventListener("pointerdown", function (e) {
-        const r = btn.getBoundingClientRect();
-
-        offsetX = e.clientX - r.left;
-        offsetY = e.clientY - r.top;
-
-        startX = e.clientX;
-        startY = e.clientY;
-        dragging = true;
-        moved = false;
-
-        btn.style.transform = "none";
-        btn.setPointerCapture(e.pointerId);
-        e.preventDefault();
-    });
-
-    btn.addEventListener("pointermove", function (e) {
-        if (!dragging) return;
-
-        if (Math.abs(e.clientX - startX) > 5 ||
-            Math.abs(e.clientY - startY) > 5) {
-            moved = true;
-        }
-
-        if (!moved) return;
-
-        const x = Math.max(0, Math.min(
-            window.innerWidth - btn.offsetWidth,
-            e.clientX - offsetX
-        ));
-
-        const y = Math.max(0, Math.min(
-            window.innerHeight - btn.offsetHeight,
-            e.clientY - offsetY
-        ));
-
-        btn.style.left = x + "px";
-        btn.style.top = y + "px";
-    });
-
-    btn.addEventListener("pointerup", function () {
-        dragging = false;
-
-        if (!moved) {
-            openPanel();
-        }
-
-        btn.style.cursor = "grab";
-    });
-
-    btn.addEventListener("pointercancel", function () {
-        dragging = false;
-        btn.style.cursor = "grab";
-    });
+   btn.addEventListener("click", function () {
+    openPanel();
+});
 document.getElementById("openRegisterChoice")
     .addEventListener("click", function () {
         panel.style.display = "none";
