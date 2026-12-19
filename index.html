@@ -5268,22 +5268,22 @@ gameManagementButton.addEventListener("click", function () {
     gameManagementMenu.style.left =
         Math.min(r.right + 8, window.innerWidth - 253) + "px";
 
+    /* SHFAQE PËRKOHËSISHT PËR MATJEN E LARTËSISË */
+    gameManagementMenu.style.visibility = "hidden";
+    gameManagementMenu.style.display = "block";
+
     const menuHeight = gameManagementMenu.offsetHeight;
 
-let menuTop = r.top;
+    /* VENDOSE SIPËR BUTONIT */
+    let menuTop = r.top - menuHeight - 8;
 
-if (menuTop + menuHeight > window.innerHeight - 8) {
-    menuTop = r.bottom - menuHeight;
-}
+    if (menuTop < 8) {
+        menuTop = 8;
+    }
 
-menuTop = Math.max(
-    8,
-    Math.min(menuTop, window.innerHeight - menuHeight - 8)
-);
+    gameManagementMenu.style.top = menuTop + "px";
 
-gameManagementMenu.style.top = menuTop + "px";
-
-    gameManagementMenu.style.display = "block";
+    gameManagementMenu.style.visibility = "visible";
 });
  const rulesToggle = document.getElementById("rulesToggle");
 if (rulesToggle) rulesToggle.addEventListener("click", function () {
