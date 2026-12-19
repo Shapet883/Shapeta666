@@ -80,6 +80,7 @@ transform: none;
     align-items: flex-start;
     gap: 5px;
     margin: 18px 0 18px 150px;
+    position: relative;
 }
 
 
@@ -1807,7 +1808,7 @@ justify-content: center !important;
 /* BUTONI MENAXHIMI - VETËM KOMPJUTER */
 @media (min-width: 601px) {
     #gameManagementButton {
-     position: fixed;
+     position: absolute;
      left: calc(50% -  300px);
      top: 82%;
      translate: 15px 0;
@@ -1819,7 +1820,7 @@ justify-content: center !important;
  /* BUTONI MENAXHIMI - VETËM TELEFON */
 @media (max-width: 600px) {
     #gameManagementButton {
-        position: fixed;
+       position: absolute; 
         left: 10px;
         top: 52%;
         transform: translateY(-50%);
