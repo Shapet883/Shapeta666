@@ -1850,6 +1850,14 @@ justify-content: center !important;
         transform: rotate(360deg);
     }
 } 
+@keyframes kingRingSpin {
+    from {
+        transform: rotateX(65deg) rotate(0deg);
+    }
+    to {
+        transform: rotateX(65deg) rotate(360deg);
+    }
+}
 </style>
 </head>
 <body>
@@ -5843,20 +5851,51 @@ document.querySelectorAll("#onlineGameOptions [data-time]")
                 throw new Error("Nuk u gjet emri i lojtarit.");
             }
 
-            message.innerHTML = `
+           message.innerHTML = `
     <div style="
+        position:relative;
+        width:140px;
+        height:140px;
+        margin:10px auto;
         display:flex;
         justify-content:center;
         align-items:center;
-        padding:18px;
     ">
-        <span style="
-            display:inline-block;
-            font-size:65px;
-            animation:compassSpin 1.5s linear infinite;
-        ">🧭</span>
+        <div style="
+            position:absolute;
+            width:120px;
+            height:120px;
+            border:3px solid rgba(212,175,55,0.25);
+            border-top:3px solid #D4AF37;
+            border-bottom:3px solid rgba(212,175,55,0.55);
+            border-radius:50%;
+            transform:rotateX(65deg);
+            animation:kingRingSpin 2.5s linear infinite;
+        "></div>
+
+        <svg width="75" height="115" viewBox="0 0 100 150"
+             style="position:relative;z-index:2;filter:drop-shadow(0 0 9px #D4AF37);">
+            <defs>
+                <linearGradient id="kingGold" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#8A5A00"/>
+                    <stop offset="35%" stop-color="#FFE58A"/>
+                    <stop offset="65%" stop-color="#D4AF37"/>
+                    <stop offset="100%" stop-color="#8A5A00"/>
+                </linearGradient>
+            </defs>
+            <g fill="url(#kingGold)" stroke="#FFE58A" stroke-width="1.5">
+                <circle cx="50" cy="13" r="9"/>
+                <path d="M43 24 L57 24 L61 30 L39 30 Z"/>
+                <path d="M37 31 Q50 25 63 31 L78 54 Q80 59 72 61 L28 61 Q20 59 22 54 Z"/>
+                <rect x="27" y="62" width="46" height="8" rx="4"/>
+                <path d="M29 71 L71 71 L64 119 L36 119 Z"/>
+                <rect x="30" y="117" width="40" height="8" rx="4"/>
+                <path d="M24 125 Q50 119 76 125 L84 137 L16 137 Z"/>
+                <rect x="13" y="137" width="74" height="9" rx="3"/>
+            </g>
+        </svg>
     </div>
-`;
+`; 
 
             const {
                 doc,
@@ -5985,18 +6024,49 @@ const roomRef = doc(db, "games", roomCode);
 
             document.getElementById("whitePlayerName").textContent = name;
 
-            message.innerHTML = `
+message.innerHTML = `
     <div style="
+        position:relative;
+        width:140px;
+        height:140px;
+        margin:10px auto;
         display:flex;
         justify-content:center;
         align-items:center;
-        padding:18px;
     ">
-        <span style="
-            display:inline-block;
-            font-size:65px;
-            animation:compassSpin 1.5s linear infinite;
-        ">🧭</span>
+        <div style="
+            position:absolute;
+            width:120px;
+            height:120px;
+            border:3px solid rgba(212,175,55,0.25);
+            border-top:3px solid #D4AF37;
+            border-bottom:3px solid rgba(212,175,55,0.55);
+            border-radius:50%;
+            transform:rotateX(65deg);
+            animation:kingRingSpin 2.5s linear infinite;
+        "></div>
+
+        <svg width="75" height="115" viewBox="0 0 100 150"
+             style="position:relative;z-index:2;filter:drop-shadow(0 0 9px #D4AF37);">
+            <defs>
+                <linearGradient id="kingGold" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#8A5A00"/>
+                    <stop offset="35%" stop-color="#FFE58A"/>
+                    <stop offset="65%" stop-color="#D4AF37"/>
+                    <stop offset="100%" stop-color="#8A5A00"/>
+                </linearGradient>
+            </defs>
+            <g fill="url(#kingGold)" stroke="#FFE58A" stroke-width="1.5">
+                <circle cx="50" cy="13" r="9"/>
+                <path d="M43 24 L57 24 L61 30 L39 30 Z"/>
+                <path d="M37 31 Q50 25 63 31 L78 54 Q80 59 72 61 L28 61 Q20 59 22 54 Z"/>
+                <rect x="27" y="62" width="46" height="8" rx="4"/>
+                <path d="M29 71 L71 71 L64 119 L36 119 Z"/>
+                <rect x="30" y="117" width="40" height="8" rx="4"/>
+                <path d="M24 125 Q50 119 76 125 L84 137 L16 137 Z"/>
+                <rect x="13" y="137" width="74" height="9" rx="3"/>
+            </g>
+        </svg>
     </div>
 `;
 
@@ -6005,7 +6075,6 @@ const roomRef = doc(db, "games", roomCode);
             message.textContent = "Gabim: " + error.message;
         }
     });
-})();
 </script>
 </body>
 </html>
