@@ -5636,18 +5636,10 @@ console.log("CUBRELI CHESS KOSOVA - Firebase Connected!");
 
     </div>
 
-    <button id="createOnlineGame" style="width:100%;padding:10px;margin-bottom:10px;">
-        KRIJO LOJË ONLINE
-    </button>
-
     <input id="onlineRoomCode"
         type="text"
         placeholder="KODI I LOJËS"
         style="width:95%;padding:9px;box-sizing:border-box;margin-bottom:10px;">
-
-    <button id="joinOnlineGame" style="width:100%;padding:10px;">
-        BASHKOHU NË LOJË
-    </button>
 
     <p id="onlineGameMessage"></p>
 </div>
@@ -5810,12 +5802,17 @@ document.querySelectorAll("#onlineGameOptions [data-time]")
                 "Koha e zgjedhur: " + selectedOnlineTime;
         });
     });
- document.getElementById("createOnlineGame")
+  document.getElementById("findOnlineOpponent")
     .addEventListener("click", async function () {
 
-        const message = document.getElementById("onlineGameMessage"); 
+        const message = document.getElementById("onlineGameMessage");
 
         try {
+            if (!selectedOnlineTime) {
+                message.textContent = "Zgjidhe kohën e lojës!";
+                return;
+            }
+
             const user = window.firebaseAuth?.currentUser;
             const db = window.firebaseDB;
             const name = (window.currentPlayerName || "").trim();
@@ -5828,148 +5825,151 @@ document.querySelectorAll("#onlineGameOptions [data-time]")
                 throw new Error("Nuk u gjet emri i lojtarit.");
             }
 
+            message.textContent = "Duke kërkuar kundërshtar...";
+
             const {
                 doc,
+                collection,
+                query,
+                where,
+                getDocs,
+                getDoc,
                 setDoc,
+                runTransaction,
                 serverTimestamp
             } = await import(
                 "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"
             );
 
-            const characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-            let roomCode = "";
+            const waitingQuery = query(
+                collection(db, "games"),
+                where("status", "==", "waiting"),
+                where("timeControl", "==", selectedOnlineTime)
+            );
 
-            for (let i = 0; i < 6; i++) {
-                roomCode += characters[
-                    Math.floor(Math.random() * characters.length)
-                ];
+            const waitingGames = await getDocs(waitingQuery);
+
+            let matchedRoom = null;
+
+            for (const candidate of waitingGames.docs) {
+
+                const roomRef = candidate.ref;
+
+                const joined = await runTransaction(db, async (transaction) => {
+
+                    const roomSnap = await transaction.get(roomRef);
+
+                    if (!roomSnap.exists()) return false;
+
+                    const room = roomSnap.data();
+
+                    if (
+                        room.status !== "waiting" ||
+                        room.blackUid !== null ||
+                        room.timeControl !== selectedOnlineTime ||
+                        room.whiteUid === user.uid
+                    ) {
+                        return false;
+                    }
+
+                    transaction.update(roomRef, {
+                        blackUid: user.uid,
+                        blackName: name,
+                        status: "active",
+                        firstMoveStartAt: serverTimestamp()
+                    });
+
+                    return true;
+                });
+
+                if (joined) {
+                    matchedRoom = candidate.id;
+                    break;
+                }
             }
 
-            const roomRef = doc(db, "games", roomCode);
+            if (matchedRoom) {
+
+                window.onlineTimeInitialized = false;
+                window.currentOnlineRoomCode = matchedRoom;
+                window.currentOnlineColor = "black";
+
+                const roomSnap = await getDoc(
+                    doc(db, "games", matchedRoom)
+                );
+
+                const room = roomSnap.data();
+
+                await listenToOnlineRoom(matchedRoom);
+
+                document.getElementById("whitePlayerName").textContent =
+                    room.whiteName;
+
+                document.getElementById("blackPlayerName").textContent =
+                    name;
+
+                message.textContent = "KUNDËRSHTARI U GJET! LOJA FILLON.";
+
+                return;
+            }
+
+            const characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            let roomCode = "";
+            let roomRef;
+            let existingRoom;
+
+            do {
+                roomCode = "";
+
+                for (let i = 0; i < 6; i++) {
+                    roomCode += characters[
+                        Math.floor(Math.random() * characters.length)
+                    ];
+                }
+
+                roomRef = doc(db, "games", roomCode);
+                existingRoom = await getDoc(roomRef);
+
+            } while (existingRoom.exists());
 
             await setDoc(roomRef, {
                 roomCode: roomCode,
                 timeControl: selectedOnlineTime,
-             whiteUid: user.uid,
+                whiteUid: user.uid,
                 whiteName: name,
                 blackUid: null,
                 blackName: null,
                 status: "waiting",
-fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-turn: "white",
-
-board: Array.from(
-    document.querySelectorAll(".square")
-).map(square => square.textContent),
-
-moveHistory: [],
-
-lastDoubleStep: null,
-
-whiteKingMoved: false,
-blackKingMoved: false,
-
-whiteFirstMoveDone: false,
-blackFirstMoveDone: false,
-
-createdAt: serverTimestamp()
+                fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+                turn: "white",
+                board: Array.from(
+                    document.querySelectorAll(".square")
+                ).map(square => square.textContent),
+                moveHistory: [],
+                lastDoubleStep: null,
+                whiteKingMoved: false,
+                blackKingMoved: false,
+                whiteFirstMoveDone: false,
+                blackFirstMoveDone: false,
+                createdAt: serverTimestamp()
             });
 
-window.onlineTimeInitialized = false;
-window.currentOnlineRoomCode = roomCode;
-window.currentOnlineColor = "white";
-await listenToOnlineRoom(roomCode);          
-         document.getElementById("whitePlayerName").textContent = name;
+            window.onlineTimeInitialized = false;
+            window.currentOnlineRoomCode = roomCode;
+            window.currentOnlineColor = "white";
+
+            await listenToOnlineRoom(roomCode);
+
+            document.getElementById("whitePlayerName").textContent = name;
 
             message.textContent =
-                "LOJA U KRIJUA! KODI: " + roomCode +
-                " — Prit lojtarin tjetër.";
+                "Po kërkojmë kundërshtar me të njëjtën minutazh...";
 
         } catch (error) {
-            console.error("Gabim gjatë krijimit të lojës:", error);
+            console.error("Gabim gjatë kërkimit të kundërshtarit:", error);
             message.textContent = "Gabim: " + error.message;
         }
     });
-
-
-document.getElementById("joinOnlineGame")
-    .addEventListener("click", async function () {
-
-        const message = document.getElementById("onlineGameMessage");
-        try {
-         if (!selectedOnlineTime) {
-    message.textContent = "Zgjidhe kohën e lojës!";
-    return;
-}   
-         const user = window.firebaseAuth?.currentUser;
-            const db = window.firebaseDB;
-            const name = (window.currentPlayerName || "").trim();
-
-            if (!user) {
-                throw new Error("Duhet të kyçesh në llogarinë tënde.");
-            }
-
-            if (!name || name === "LOJTARI") {
-                throw new Error("Nuk u gjet emri i lojtarit.");
-            }
-
-            const code = document.getElementById("onlineRoomCode")
-                .value.trim().toUpperCase();
-
-            if (!/^[A-Z0-9]{6}$/.test(code)) {
-                throw new Error("Shkruaj një kod me 6 karaktere.");
-            }
-
-            const {
-    doc,
-    getDoc,
-    updateDoc,
-    serverTimestamp
-} = await import(
-                "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"
-            );
-
-            const roomRef = doc(db, "games", code);
-            const roomSnap = await getDoc(roomRef);
-
-            if (!roomSnap.exists()) {
-                throw new Error("Kjo lojë nuk ekziston.");
-            }
-
-            const room = roomSnap.data();
-
-            if (room.status !== "waiting" || room.blackUid !== null) {
-                throw new Error("Kjo lojë nuk pret më lojtarë.");
-            }
-
-            if (room.whiteUid === user.uid) {
-                throw new Error("Ti e ke krijuar këtë lojë.");
-            }
-
- await updateDoc(roomRef, {
-    blackUid: user.uid,
-    blackName: name,
-    status: "active",
-    firstMoveStartAt: serverTimestamp()
-});
-window.onlineTimeInitialized = false;
-window.currentOnlineRoomCode = code;
-window.currentOnlineColor = "black";
-await listenToOnlineRoom(code);            
-document.getElementById("whitePlayerName").textContent =
-room.whiteName;
-
-document.getElementById("blackPlayerName").textContent =
-name;
-
-message.textContent =
-"U BASHKOVE NË LOJË! KODI: " + code;
-
-        } catch (error) {
-            console.error("Gabim gjatë bashkimit në lojë:", error);
-            message.textContent = "Gabim: " + error.message;
-        }
-    }); 
 })();
 </script>
 </body>
