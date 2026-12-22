@@ -1841,7 +1841,16 @@ justify-content: center !important;
         transform: translate(-115px, 5px) !important;
     }
 }
- </style>
+
+ @keyframes compassSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+} 
+</style>
 </head>
 <body>
 <h1 class="main-title">
@@ -5834,7 +5843,16 @@ document.querySelectorAll("#onlineGameOptions [data-time]")
                 throw new Error("Nuk u gjet emri i lojtarit.");
             }
 
-            message.textContent = "Duke kërkuar kundërshtar...";
+            message.innerHTML = `
+    <span style="display:inline-flex;align-items:center;gap:10px;">
+        <span style="
+            display:inline-block;
+            font-size:25px;
+            animation: compassSpin 2s linear infinite;
+        ">🧭</span>
+        <span>Po kërkojmë kundërshtar me të njëjtën minutazh...</span>
+    </span>
+`;
 
             const {
                 doc,
