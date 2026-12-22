@@ -5588,25 +5588,58 @@ console.log("CUBRELI CHESS KOSOVA - Firebase Connected!");
     </div>
 
     <div id="onlineGameOptions" style="display:none;">
-        <button id="backToOnlineChoices" style="width:100%;padding:8px;margin-bottom:10px;">
-            ← KTHEHU
-        </button>
 
-        <button id="createOnlineGame" style="width:100%;padding:10px;margin-bottom:10px;">
-            KRIJO LOJË ONLINE
-        </button>
+    <button id="backToOnlineChoices" style="width:100%;padding:8px;margin-bottom:12px;">
+        ← KTHEHU
+    </button>
 
-        <input id="onlineRoomCode"
-            type="text"
-            placeholder="KODI I LOJËS"
-            style="width:95%;padding:9px;box-sizing:border-box;margin-bottom:10px;">
-
-        <button id="joinOnlineGame" style="width:100%;padding:10px;">
-            BASHKOHU NË LOJË
-        </button>
-
-        <p id="onlineGameMessage"></p>
+    <div style="text-align:center;color:#D4AF37;font-size:19px;font-weight:bold;margin-bottom:12px;">
+        ♟️ KOHA E LOJËS
     </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px;">
+
+        <button type="button" data-time="1+0" style="padding:12px;background:#252525;color:#D4AF37;border:1px solid #D4AF37;border-radius:8px;">
+            <strong style="font-size:22px;">1 + 0</strong><br>Bullet
+        </button>
+
+        <button type="button" data-time="3+0" style="padding:12px;background:#252525;color:#D4AF37;border:1px solid #D4AF37;border-radius:8px;">
+            <strong style="font-size:22px;">3 + 0</strong><br>Blitz
+        </button>
+
+        <button type="button" data-time="5+0" style="padding:12px;background:#252525;color:#D4AF37;border:1px solid #D4AF37;border-radius:8px;">
+            <strong style="font-size:22px;">5 + 0</strong><br>Blitz
+        </button>
+
+        <button type="button" data-time="7+0" style="padding:12px;background:#252525;color:#D4AF37;border:1px solid #D4AF37;border-radius:8px;">
+            <strong style="font-size:22px;">7 + 0</strong><br>Rapid
+        </button>
+
+        <button type="button" data-time="10+0" style="padding:12px;background:#252525;color:#D4AF37;border:1px solid #D4AF37;border-radius:8px;">
+            <strong style="font-size:22px;">10 + 0</strong><br>Rapid
+        </button>
+
+        <button type="button" data-time="15+0" style="padding:12px;background:#252525;color:#D4AF37;border:1px solid #D4AF37;border-radius:8px;">
+            <strong style="font-size:22px;">15 + 0</strong><br>Rapid
+        </button>
+
+    </div>
+
+    <button id="createOnlineGame" style="width:100%;padding:10px;margin-bottom:10px;">
+        KRIJO LOJË ONLINE
+    </button>
+
+    <input id="onlineRoomCode"
+        type="text"
+        placeholder="KODI I LOJËS"
+        style="width:95%;padding:9px;box-sizing:border-box;margin-bottom:10px;">
+
+    <button id="joinOnlineGame" style="width:100%;padding:10px;">
+        BASHKOHU NË LOJË
+    </button>
+
+    <p id="onlineGameMessage"></p>
+</div>
 `;
 
     document.body.appendChild(panel);
@@ -5746,6 +5779,26 @@ blackFirstMoveDone: blackFirstMoveDone,
 
     }
 }; 
+ let selectedOnlineTime = null;
+
+document.querySelectorAll("#onlineGameOptions [data-time]")
+    .forEach(button => {
+        button.addEventListener("click", function () {
+            selectedOnlineTime = this.dataset.time;
+
+            document.querySelectorAll("#onlineGameOptions [data-time]")
+                .forEach(item => {
+                    item.style.background = "#252525";
+                    item.style.borderColor = "#D4AF37";
+                });
+
+            this.style.background = "#665018";
+            this.style.borderColor = "#FFFFFF";
+
+            document.getElementById("onlineGameMessage").textContent =
+                "Koha e zgjedhur: " + selectedOnlineTime;
+        });
+    });
  document.getElementById("createOnlineGame")
     .addEventListener("click", async function () {
 
@@ -5785,7 +5838,8 @@ blackFirstMoveDone: blackFirstMoveDone,
 
             await setDoc(roomRef, {
                 roomCode: roomCode,
-                whiteUid: user.uid,
+                timeControl: selectedOnlineTime,
+             whiteUid: user.uid,
                 whiteName: name,
                 blackUid: null,
                 blackName: null,
@@ -5830,9 +5884,12 @@ document.getElementById("joinOnlineGame")
     .addEventListener("click", async function () {
 
         const message = document.getElementById("onlineGameMessage");
-
         try {
-            const user = window.firebaseAuth?.currentUser;
+         if (!selectedOnlineTime) {
+    message.textContent = "Zgjidhe kohën e lojës!";
+    return;
+}   
+         const user = window.firebaseAuth?.currentUser;
             const db = window.firebaseDB;
             const name = (window.currentPlayerName || "").trim();
 
