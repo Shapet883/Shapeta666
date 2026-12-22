@@ -5875,9 +5875,10 @@ blackFirstMoveDone: false,
 createdAt: serverTimestamp()
             });
 
-            window.currentOnlineRoomCode = roomCode;
+window.onlineTimeInitialized = false;
+window.currentOnlineRoomCode = roomCode;
 window.currentOnlineColor = "white";
-await listenToOnlineRoom(roomCode);           
+await listenToOnlineRoom(roomCode);          
          document.getElementById("whitePlayerName").textContent = name;
 
             message.textContent =
@@ -5951,7 +5952,7 @@ document.getElementById("joinOnlineGame")
     status: "active",
     firstMoveStartAt: serverTimestamp()
 });
-
+window.onlineTimeInitialized = false;
 window.currentOnlineRoomCode = code;
 window.currentOnlineColor = "black";
 await listenToOnlineRoom(code);            
