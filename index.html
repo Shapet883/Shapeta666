@@ -5916,23 +5916,15 @@ document.querySelectorAll("#onlineGameOptions [data-time]")
             }
 
             const characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-            let roomCode = "";
-            let roomRef;
-            let existingRoom;
+let roomCode = "";
 
-            do {
-                roomCode = "";
+for (let i = 0; i < 6; i++) {
+    roomCode += characters[
+        Math.floor(Math.random() * characters.length)
+    ];
+}
 
-                for (let i = 0; i < 6; i++) {
-                    roomCode += characters[
-                        Math.floor(Math.random() * characters.length)
-                    ];
-                }
-
-                roomRef = doc(db, "games", roomCode);
-                existingRoom = await getDoc(roomRef);
-
-            } while (existingRoom.exists());
+const roomRef = doc(db, "games", roomCode);
 
             await setDoc(roomRef, {
                 roomCode: roomCode,
