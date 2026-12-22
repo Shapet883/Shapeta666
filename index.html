@@ -5536,7 +5536,28 @@ console.log("CUBRELI CHESS KOSOVA - Firebase Connected!");
 <script>
 (function () {
     const btn = document.getElementById("onlineChessButton");
+ // POZICIONI I BUTONIT - I LIDHUR ME TABELEN
+    const gameArea = document.getElementById("gameArea");
 
+    if (gameArea && window.innerWidth > 600) {
+        const initialArea = gameArea.getBoundingClientRect();
+        const initialButton = getComputedStyle(btn);
+
+        const offsetX = parseFloat(initialButton.left) - initialArea.left;
+        const offsetY = parseFloat(initialButton.top) - initialArea.top;
+
+        function positionOnlineButton() {
+            if (window.innerWidth <= 600) return;
+
+            const area = gameArea.getBoundingClientRect();
+
+            btn.style.left = (area.left + offsetX) + "px";
+            btn.style.top = (area.top + offsetY) + "px";
+        }
+
+        window.addEventListener("resize", positionOnlineButton);
+        document.addEventListener("fullscreenchange", positionOnlineButton);
+    }
  
 
     const panel = document.createElement("div");
