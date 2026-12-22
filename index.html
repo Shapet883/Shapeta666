@@ -5844,14 +5844,18 @@ document.querySelectorAll("#onlineGameOptions [data-time]")
             }
 
             message.innerHTML = `
-    <span style="display:inline-flex;align-items:center;gap:10px;">
+    <div style="
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        padding:18px;
+    ">
         <span style="
             display:inline-block;
-            font-size:25px;
-            animation: compassSpin 2s linear infinite;
+            font-size:65px;
+            animation:compassSpin 1.5s linear infinite;
         ">🧭</span>
-        <span>Po kërkojmë kundërshtar me të njëjtën minutazh...</span>
-    </span>
+    </div>
 `;
 
             const {
@@ -5981,8 +5985,20 @@ const roomRef = doc(db, "games", roomCode);
 
             document.getElementById("whitePlayerName").textContent = name;
 
-            message.textContent =
-                "Po kërkojmë kundërshtar me të njëjtën minutazh...";
+            message.innerHTML = `
+    <div style="
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        padding:18px;
+    ">
+        <span style="
+            display:inline-block;
+            font-size:65px;
+            animation:compassSpin 1.5s linear infinite;
+        ">🧭</span>
+    </div>
+`;
 
         } catch (error) {
             console.error("Gabim gjatë kërkimit të kundërshtarit:", error);
