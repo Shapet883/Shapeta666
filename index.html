@@ -2528,18 +2528,29 @@ window.applyOnlineGameState = function (data) {
             }
         }
     });
+ /* MINUTAZHI I LOJËS ONLINE */
 
-    whiteTurn = data.turn === "white";
+    if (data.timeControl && !window.onlineTimeInitialized) {
 
-    moveHistory = data.moveHistory || [];
+        const minutes = parseInt(data.timeControl.split("+")[0], 10);
 
-    lastDoubleStep = data.lastDoubleStep ?? null;
+        whiteTime = minutes * 60;
+        blackTime = minutes * 60;
 
-    whiteKingMoved = data.whiteKingMoved;
-    blackKingMoved = data.blackKingMoved;
+        window.onlineTimeInitialized = true;
+    }
+   
+ whiteTurn = data.turn === "white";
 
-    whiteFirstMoveDone = data.whiteFirstMoveDone;
-    blackFirstMoveDone = data.blackFirstMoveDone;
+ moveHistory = data.moveHistory || [];
+
+ lastDoubleStep = data.lastDoubleStep ?? null;
+
+ whiteKingMoved = data.whiteKingMoved;
+ blackKingMoved = data.blackKingMoved;
+
+ whiteFirstMoveDone = data.whiteFirstMoveDone;
+ blackFirstMoveDone = data.blackFirstMoveDone;
 window.onlineFirstMoveStartAt =
     data.firstMoveStartAt?.toMillis() || null;
     renderMoveHistory();
