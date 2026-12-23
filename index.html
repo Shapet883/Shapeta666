@@ -6072,11 +6072,13 @@ message.innerHTML = `
     </div>
 `;
 
-        } catch (error) {
+         } catch (error) {
             console.error("Gabim gjatë kërkimit të kundërshtarit:", error);
             message.textContent = "Gabim: " + error.message;
         }
     });
+
+})(); 
 </script>
 </body>
 </html>
