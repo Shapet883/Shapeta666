@@ -5739,8 +5739,19 @@ async function listenToOnlineRoom(roomCode) {
             if (!roomSnap.exists()) return;
 
             const data = roomSnap.data();
+if (
+    data.status === "active" &&
+    data.whiteUid &&
+    data.blackUid
+) {
+    const message = document.getElementById("onlineGameMessage");
 
-            if (typeof window.applyOnlineGameState === "function") {
+    if (message) {
+        message.textContent = "♟️ KUNDËRSHTARI U GJET! LOJA FILLON.";
+    }
+}
+            
+         if (typeof window.applyOnlineGameState === "function") {
                 window.applyOnlineGameState(data);
             }
 
