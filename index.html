@@ -5667,8 +5667,9 @@ console.log("TEMPULLI U GJET:", btn);
     🔎 GJEJ KUNDËRSHTARIN
 </button>
 
-<p id="onlineGameMessage"></p>
 </div>
+
+<p id="onlineGameMessage"></p>
 `;
 
     document.body.appendChild(panel);
@@ -5823,7 +5824,7 @@ document.querySelectorAll("#onlineGameOptions [data-time]")
 
             this.style.background = "#665018";
             this.style.borderColor = "#FFFFFF";
-
+document.getElementById("onlineGameOptions").style.display = "none";
             document.getElementById("onlineGameMessage").textContent =
                 "🧭 DUKE KËRKUAR KUNDËRSHTARIN...";
 
