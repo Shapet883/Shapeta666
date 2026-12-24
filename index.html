@@ -5795,16 +5795,18 @@ async function listenToOnlineRoom(roomCode) {
             if (!roomSnap.exists()) return;
 
             const data = roomSnap.data();
-if (
-    data.status === "active" &&
-    data.whiteUid &&
-    data.blackUid
-) {
+if (data.status === "active" && data.whiteUid && data.blackUid) {
     const message = document.getElementById("onlineGameMessage");
 
     if (message) {
         message.textContent = "♟️ KUNDËRSHTARI U GJET! LOJA FILLON.";
+        message.style.display = "block";
+
+        setTimeout(function () {
+            message.style.display = "none";
+        }, 3000);
     }
+}
 }
             
          if (typeof window.applyOnlineGameState === "function") {
