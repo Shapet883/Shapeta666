@@ -2565,8 +2565,15 @@ function orientOnlineBoard(color) {
 /* PRANO POZICIONIN NGA LOJA ONLINE */
 
 window.applyOnlineGameState = function (data) {
-
-    if (!data || !Array.isArray(data.board)) return;
+console.log(
+    "FIREBASE PO RIFRESKON TABELËN:",
+    "Ushtari në fillim:", data.board[52],
+    "Ushtari pas lëvizjes:", data.board[36],
+    "RADHA:", data.turn,
+    "LËVIZJET:", data.moveHistory
+);
+    
+ if (!data || !Array.isArray(data.board)) return;
 
     const squares = document.querySelectorAll(".square");
 
