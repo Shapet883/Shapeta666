@@ -2511,7 +2511,56 @@ if (pieces[i] !== "") {
 function getPiece(square) {
     return square.textContent;
 }
+/* ORIENTIMI AUTOMATIK I LOJËS ONLINE */
 
+function orientOnlineBoard(color) {
+
+    boardFlipped = color === "black";
+
+    document.getElementById("board").classList.toggle(
+        "board-flipped",
+        boardFlipped
+    );
+
+    document.getElementById("clockBoardArea").classList.toggle(
+        "clock-flipped",
+        boardFlipped
+    );
+
+    document.querySelectorAll(".square").forEach(
+        function (square, index) {
+
+            const row = Math.floor(index / 8);
+            const col = index % 8;
+
+            delete square.dataset.file;
+            delete square.dataset.rank;
+
+            if (!boardFlipped) {
+
+                if (row === 7) {
+                    square.dataset.file =
+                        String.fromCharCode(97 + col);
+                }
+
+                if (col === 7) {
+                    square.dataset.rank = 8 - row;
+                }
+
+            } else {
+
+                if (row === 0) {
+                    square.dataset.file =
+                        String.fromCharCode(97 + col);
+                }
+
+                if (col === 0) {
+                    square.dataset.rank = 8 - row;
+                }
+            }
+        }
+    );
+}
 
 /* PRANO POZICIONIN NGA LOJA ONLINE */
 
@@ -5977,7 +6026,7 @@ document.getElementById("onlineGameOptions").style.display = "none";
                 window.onlineTimeInitialized = false;
                 window.currentOnlineRoomCode = matchedRoom;
                 window.currentOnlineColor = "black";
-
+orientOnlineBoard("black");
                 const roomSnap = await getDoc(
                     doc(db, "games", matchedRoom)
                 );
@@ -6033,7 +6082,7 @@ const roomRef = doc(db, "games", roomCode);
             window.onlineTimeInitialized = false;
             window.currentOnlineRoomCode = roomCode;
             window.currentOnlineColor = "white";
-
+orientOnlineBoard("white");
             await listenToOnlineRoom(roomCode);
 
             document.getElementById("whitePlayerName").textContent = name;
