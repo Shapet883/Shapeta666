@@ -5802,10 +5802,12 @@ if (data.status === "active" && data.whiteUid && data.blackUid) {
         message.textContent = "♟️ KUNDËRSHTARI U GJET! LOJA FILLON.";
         message.style.display = "block";
 
-        setTimeout(function () {
-            message.style.display = "none";
-        }, 3000);
-    }
+    setTimeout(function () {
+    message.style.display = "none";
+    message.textContent = "";
+    message.innerHTML = "";
+}, 3000);
+}
 }
 
             
