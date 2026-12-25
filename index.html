@@ -5787,15 +5787,21 @@ async function listenToOnlineRoom(roomCode) {
         "games",
         roomCode
     );
-
-    stopOnlineRoomListener = onSnapshot(
+let startMessageShown = false;
+stopOnlineRoomListener = onSnapshot(
         roomRef,
         function (roomSnap) {
 
             if (!roomSnap.exists()) return;
 
             const data = roomSnap.data();
-if (data.status === "active" && data.whiteUid && data.blackUid) {
+if (
+    data.status === "active" &&
+    data.whiteUid &&
+    data.blackUid &&
+    !startMessageShown
+) {
+    startMessageShown = true;
     const message = document.getElementById("onlineGameMessage");
 
     if (message) {
