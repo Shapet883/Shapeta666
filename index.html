@@ -2632,11 +2632,28 @@ console.log(
  blackFirstMoveDone = data.blackFirstMoveDone;
 window.onlineFirstMoveStartAt =
     data.firstMoveStartAt?.toMillis() || null;
-    renderMoveHistory();
+    
+enderMoveHistory();
+
+    /* RIFRESKO SHAHUN PAS LËVIZJES ONLINE */
+
+    document.querySelectorAll(".in-check").forEach(function (square) {
+        square.classList.remove("in-check");
+    });
+
+    const kingToCheck = whiteTurn ? "♚" : "♔";
+
+    const kingIndex = Array.from(squares).findIndex(function (square) {
+        return getPiece(square) === kingToCheck;
+    });
+
+    if (kingIndex !== -1 && isKingInCheck(squares[kingIndex])) {
+        squares[kingIndex].classList.add("in-check");
+    }
+
     updateClocks();
     updateFirstMoveClock();
 };
-
 
 /* BUTONI DHE RREGULLAT - VETËM KOMPJUTER */
 
