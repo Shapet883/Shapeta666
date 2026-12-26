@@ -4566,7 +4566,83 @@ function hasAnyLegalMove(isWhite) {
 
     return false;
 }
+/* KONTROLLO NËSE MBRETI ËSHTË NË SHAH */
 
+function isKingInCheck(kingSquare) {
+
+    const squares = Array.from(
+        document.querySelectorAll(".square")
+    );
+
+    const kingIndex = squares.indexOf(kingSquare);
+    if (kingIndex === -1) return false;
+
+    const kingPiece = getPiece(kingSquare);
+    const isWhiteKing = kingPiece === "♔";
+
+    const enemyPieces = isWhiteKing
+        ? ["♟", "♜", "♞", "♝", "♛"]
+        : ["♙", "♖", "♘", "♗", "♕"];
+
+    const kingRow = Math.floor(kingIndex / 8);
+    const kingCol = kingIndex % 8;
+
+    for (let i = 0; i < 64; i++) {
+
+        const piece = getPiece(squares[i]);
+        if (!enemyPieces.includes(piece)) continue;
+
+        const row = Math.floor(i / 8);
+        const col = i % 8;
+
+        if (piece === "♙" || piece === "♟") {
+            const direction = piece === "♙" ? -1 : 1;
+            if (row + direction === kingRow &&
+                Math.abs(col - kingCol) === 1) return true;
+        }
+
+        if (piece === "♘" || piece === "♞") {
+            const r = Math.abs(row - kingRow);
+            const c = Math.abs(col - kingCol);
+            if ((r === 2 && c === 1) || (r === 1 && c === 2)) return true;
+        }
+
+        const isRookQueen = "♖♜♕♛".includes(piece);
+        const isBishopQueen = "♗♝♕♛".includes(piece);
+
+        const straight = row === kingRow || col === kingCol;
+        const diagonal = Math.abs(row - kingRow) === Math.abs(col - kingCol);
+
+        if ((isRookQueen && straight) ||
+            (isBishopQueen && diagonal)) {
+
+            const rowStep = Math.sign(kingRow - row);
+            const colStep = Math.sign(kingCol - col);
+
+            let r = row + rowStep;
+            let c = col + colStep;
+            let clear = true;
+
+            while (r !== kingRow || c !== kingCol) {
+                if (getPiece(squares[r * 8 + c]) !== "") {
+                    clear = false;
+                    break;
+                }
+                r += rowStep;
+                c += colStep;
+            }
+
+            if (clear) return true;
+        }
+
+        if (piece === "♔" || piece === "♚") {
+            if (Math.abs(row - kingRow) <= 1 &&
+                Math.abs(col - kingCol) <= 1) return true;
+        }
+    }
+
+    return false;
+}
 
 /* SHAH-MAT */
 
