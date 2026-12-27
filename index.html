@@ -4581,8 +4581,8 @@ function isKingInCheck(kingSquare) {
     const isWhiteKing = kingPiece === "♔";
 
     const enemyPieces = isWhiteKing
-        ? ["♟", "♜", "♞", "♝", "♛"]
-        : ["♙", "♖", "♘", "♗", "♕"];
+? ["♟", "♜", "♞", "♝", "♛", "♚"]
+: ["♙", "♖", "♘", "♗", "♕", "♔"];
 
     const kingRow = Math.floor(kingIndex / 8);
     const kingCol = kingIndex % 8;
