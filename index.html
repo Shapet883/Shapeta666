@@ -4023,9 +4023,12 @@ matAlert.innerHTML = `
 );
  board.appendChild(matAlert);
 
-    setTimeout(function () {
+     setTimeout(function () {
         matAlert.remove();
     }, 5000);
+
+    window.onlineGameResult = whiteTurn ? "0-1" : "1-0";
+    window.onlineGameWinner = whiteTurn ? "black" : "white";
 
 } else if (!hasAnyLegalMove(whiteTurn)) {
 
