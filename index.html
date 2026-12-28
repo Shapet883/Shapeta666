@@ -2641,7 +2641,7 @@ renderMoveHistory();
         square.classList.remove("in-check");
     });
 
-    const kingToCheck = whiteTurn ? "♚" : "♔";
+    const kingToCheck = whiteTurn ? "♔" : "♚";
 
     const kingIndex = Array.from(squares).findIndex(function (square) {
         return getPiece(square) === kingToCheck;
