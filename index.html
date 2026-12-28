@@ -2647,82 +2647,13 @@ renderMoveHistory();
         return getPiece(square) === kingToCheck;
     });
 
-   if (kingIndex !== -1 && isKingInCheck(squares[kingIndex])) {
+    if (kingIndex !== -1 && isKingInCheck(squares[kingIndex])) {
         squares[kingIndex].classList.add("in-check");
     }
 
-    /* SHFAQ REZULTATIN EDHE TE LOJTARI TJETER */
-    if (data.status === "finished" && data.result) {
-
-        gameOver = true;
-        clearInterval(clockInterval);
-        clockInterval = null;
-
-        if (!document.querySelector(".mat-board-alert")) {
-
-            const board = document.getElementById("board");
-            const matAlert = document.createElement("div");
-
-            const winner = data.winner === "white" ? "I BARDHI" : "I ZIU";
-            const winnerColor = data.winner === "white" ? "#00e676" : "#ff3333";
-
-            matAlert.className = "mat-board-alert";
-
-            matAlert.innerHTML = `
-                <div style="
-                    display:flex;
-                    flex-direction:column;
-                    align-items:center;
-                    gap:10px;
-                ">
-                    <div style="color:#D4AF37;font-size:30px;font-weight:bold;">
-                        MAT!
-                    </div>
-
-                    <div style="
-                        width:105px;
-                        height:105px;
-                        border:4px solid #ff2222;
-                        border-radius:50%;
-                        display:flex;
-                        align-items:center;
-                        justify-content:center;
-                        color:white;
-                        font-size:34px;
-                        font-weight:bold;
-                        box-sizing:border-box;
-                    ">
-                        ${data.result.replace("-", "–")}
-                    </div>
-
-                    <div style="
-                        color:${winnerColor};
-                        font-size:25px;
-                        font-weight:bold;
-                        white-space:nowrap;
-                    ">
-                        FITON ${winner}
-                    </div>
-                </div>
-            `;
-
-            matAlert.style.setProperty(
-                "transform",
-                boardFlipped
-                    ? "translate(-50%, -50%) rotate(180deg)"
-                    : "translate(-50%, -50%)",
-                "important"
-            );
-
-            board.appendChild(matAlert);
-
-            setTimeout(function () {
-                matAlert.remove();
-            }, 5000);
-        }
-    }
-
-    updateClocks(); 
+    updateClocks();
+    updateFirstMoveClock();
+};
 
 /* BUTONI DHE RREGULLAT - VETËM KOMPJUTER */
 
