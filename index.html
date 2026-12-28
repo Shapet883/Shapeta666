@@ -3956,8 +3956,8 @@ setTimeout(function () {
 }, 5000);
 
     selectedSquare = null;
-window.onlineGameResult = whiteTurn ? "0-1" : "1-0";
-window.onlineGameWinner = whiteTurn ? "black" : "white";
+window.onlineGameResult = "½–½";
+window.onlineGameWinner = "draw";
 
 if (window.publishOnlineGameState) {
     await window.publishOnlineGameState();
@@ -4078,8 +4078,8 @@ matAlert.innerHTML = `
         matAlert.remove();
     }, 5000);
 
-   window.onlineGameResult = "½–½";
-window.onlineGameWinner = "draw";
+   window.onlineGameResult = whiteTurn ? "0-1" : "1-0";
+window.onlineGameWinner = whiteTurn ? "black" : "white";
 
 } else if (!hasAnyLegalMove(whiteTurn)) {
 
@@ -4088,27 +4088,27 @@ window.onlineGameWinner = "draw";
     clearInterval(clockInterval);
     clockInterval = null;
 
-     const board = document.getElementById("board");
+    const board = document.getElementById("board");
     const patAlert = document.createElement("div");
 
     patAlert.className = "mat-board-alert";
     patAlert.innerHTML = `
-    <div style="
-        width:105px;
-        height:105px;
-        border:4px solid #ff2222;
-        border-radius:50%;
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        color:white;
-        font-size:34px;
-        font-weight:bold;
-        box-sizing:border-box;
-    ">
-        ½–½
-    </div>
-`;
+        <div style="
+            width:105px;
+            height:105px;
+            border:4px solid #ff2222;
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:white;
+            font-size:34px;
+            font-weight:bold;
+            box-sizing:border-box;
+        ">
+            ½–½
+        </div>
+    `;
 
     patAlert.style.setProperty(
         "transform",
@@ -4120,9 +4120,13 @@ window.onlineGameWinner = "draw";
 
     board.appendChild(patAlert);
 
-     setTimeout(function () {
+    setTimeout(function () {
         patAlert.remove();
     }, 5000);
+
+    window.onlineGameResult = "½–½";
+    window.onlineGameWinner = "draw";
+}
 }
 
 if (window.publishOnlineGameState) {
