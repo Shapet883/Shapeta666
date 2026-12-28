@@ -3905,6 +3905,9 @@ setTimeout(function () {
 }, 5000);
 
     selectedSquare = null;
+window.onlineGameResult = whiteTurn ? "0-1" : "1-0";
+window.onlineGameWinner = whiteTurn ? "black" : "white";
+
 if (window.publishOnlineGameState) {
     await window.publishOnlineGameState();
 }
@@ -5969,7 +5972,13 @@ window.publishOnlineGameState = async function () {
                 blackKingMoved: blackKingMoved,
                 whiteFirstMoveDone: whiteFirstMoveDone,
 blackFirstMoveDone: blackFirstMoveDone,
-
+...(window.onlineGameResult
+    ? {
+        status: "finished",
+        result: window.onlineGameResult,
+        winner: window.onlineGameWinner
+    }
+    : {}),
 ...(whiteFirstMoveDone && !blackFirstMoveDone
     ? { firstMoveStartAt: serverTimestamp() }
     : {})
