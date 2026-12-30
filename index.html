@@ -2574,7 +2574,7 @@ console.log(
 );
     
  if (!data || !Array.isArray(data.board)) return;
-
+console.log("REZULTATI NGA FIREBASE:", data.status, data.result, data.winner);
     const squares = document.querySelectorAll(".square");
 
     if (squares.length !== 64 || data.board.length !== 64) return;
