@@ -2651,21 +2651,26 @@ renderMoveHistory();
         squares[kingIndex].classList.add("in-check");
     }
 
- /* SHFAQ MATIN TE LOJTARI TJETER */
+ /* SHFAQ REZULTATIN TE LOJTARI TJETER */
 
 if (data.status === "finished" && data.result) {
 
     gameOver = true;
     clearInterval(clockInterval);
     clockInterval = null;
+    clearInterval(firstMoveInterval);
 
-    const kingPiece = data.turn === "white" ? "♔" : "♚";
-    const kingSquare = Array.from(squares).find(
-        square => getPiece(square) === kingPiece
-    );
+    const isDraw = data.winner === "draw";
 
-    if (kingSquare) {
-        kingSquare.classList.add("checkmate");
+    if (!isDraw) {
+        const kingPiece = data.turn === "white" ? "♔" : "♚";
+        const kingSquare = Array.from(squares).find(
+            square => getPiece(square) === kingPiece
+        );
+
+        if (kingSquare) {
+            kingSquare.classList.add("checkmate");
+        }
     }
 
     if (!document.querySelector(".mat-board-alert")) {
@@ -2677,14 +2682,19 @@ if (data.status === "finished" && data.result) {
         const color = data.winner === "white" ? "#00e676" : "#ff3333";
 
         matAlert.className = "mat-board-alert";
+
         matAlert.innerHTML = `
             <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
-                <div style="color:#D4AF37;font-size:30px;font-weight:bold;">MAT!</div>
+                <div style="color:#D4AF37;font-size:30px;font-weight:bold;">
+                    ${isDraw ? "REMI!" : "MAT!"}
+                </div>
+
                 <div style="width:105px;height:105px;border:4px solid #ff2222;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:34px;font-weight:bold;">
                     ${data.result.replace("-", "–")}
                 </div>
-                <div style="color:${color};font-size:25px;font-weight:bold;">
-                    FITON ${winner}
+
+                <div style="color:${isDraw ? "#D4AF37" : color};font-size:25px;font-weight:bold;">
+                    ${isDraw ? "BARAZIM" : "FITON " + winner}
                 </div>
             </div>
         `;
