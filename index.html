@@ -2660,7 +2660,7 @@ if (data.status === "finished" && data.result) {
     clockInterval = null;
     clearInterval(firstMoveInterval);
 
-    const isDraw = data.winner === "draw";
+    const isDraw = data.winner === "draw" || data.result === "½–½";
 
     if (!isDraw) {
         const kingPiece = data.turn === "white" ? "♔" : "♚";
