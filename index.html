@@ -6233,8 +6233,17 @@ orientOnlineBoard("black");
                 );
 
                 const room = roomSnap.data();
-
-                await listenToOnlineRoom(matchedRoom);
+console.log("KONTROLLI I DHOMËS:", {
+    roomCode: matchedRoom,
+    kohaEKërkuar: selectedOnlineTime,
+    kohaEDhomës: room.timeControl,
+    emriIBardhë: room.whiteName,
+    UIDiBardhë: room.whiteUid,
+    UIDiZi: room.blackUid,
+    statusi: room.status
+});
+                
+             await listenToOnlineRoom(matchedRoom);
 
                 document.getElementById("whitePlayerName").textContent =
                     room.whiteName;
