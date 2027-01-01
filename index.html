@@ -6003,8 +6003,15 @@ document.getElementById("onlineChessMenu").style.display = "none";
             }
         },
         function (error) {
-            console.error("Gabim në dëgjimin e lojës:", error);
-        }
+    console.error("Gabim në dëgjimin e lojës:", error);
+
+    const message = document.getElementById("onlineGameMessage");
+
+    if (message) {
+        message.textContent = "GABIM FIREBASE: " + error.message;
+        message.style.display = "block";
+    }
+}
     );
 }  
    
